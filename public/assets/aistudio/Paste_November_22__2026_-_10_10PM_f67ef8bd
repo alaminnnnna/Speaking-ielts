@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced IELTS Vocabulary Builder - MIS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Styles & Typography */
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            height: 100vh;
+            margin: 0;
+            color: #334155;
+            background-color: #f0f4f8;
+            overflow: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+        /* Modern Header from MIS Branding */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #e31837, #b21029);
+            color: white;
+            padding: 12px 25px;
+            font-weight: 600;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            box-shadow: 0 4px 12px rgba(227, 24, 55, 0.3);
+        }
+        
+        .header-left, .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.9em;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 6px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .back-link:hover { background-color: white; color: #e31837; }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .social-icon:hover { transform: scale(1.2) rotate(5deg); }
+
+        .school-name {
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+            margin-right: 5px;
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            width: 100%;
+            margin-top: 60px;
+        }
+        
+        /* Sidebar styling for Topics */
+        .left-pane {
+            flex: 0 0 300px;
+            padding: 30px 20px;
+            overflow-y: auto;
+            height: calc(100vh - 60px);
+            border-right: 2px solid #e2e8f0;
+            background-color: #ffffff;
+            box-sizing: border-box;
+        }
+
+        .topic-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 18px;
+            margin-bottom: 10px;
+            background-color: transparent;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 0.95em;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .topic-btn:hover {
+            border-color: #e31837;
+            background-color: #fff1f2;
+            color: #e31837;
+        }
+
+        .topic-btn.active {
+            background-color: #e31837;
+            color: white;
+            border-color: #e31837;
+            box-shadow: 0 4px 6px rgba(227, 24, 55, 0.2);
+        }
+
+        /* Main Content styling for Vocabulary */
+        .right-pane {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            height: calc(100vh - 60px);
+            background-color: #f8fafc;
+            box-sizing: border-box;
+        }
+
+        .content-card {
+            background-color: white;
+            padding: 30px;
+            border: 1px solid #eef2f6;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .topic-title {
+            color: #0f172a;
+            margin-top: 0;
+            font-weight: 700;
+            border-bottom: 2px solid #ffe6e9;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        th:first-child { border-radius: 8px 0 0 0; }
+        th:last-child { border-radius: 0 8px 0 0; }
+
+        tr:hover { background-color: #f8fafc; }
+
+        .bengali-text { font-weight: 500; color: #64748b; }
+        .band6-text { font-weight: 500; color: #475569; }
+        .band8-text { 
+            font-weight: 700; 
+            color: #166534; 
+            background-color: #f0fdf4;
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 900px) {
+            .container { flex-direction: column; margin-top: 100px; }
+            .header { flex-direction: column; padding: 15px; gap: 10px; }
+            .header-right { flex-wrap: wrap; justify-content: center; }
+            .left-pane { width: 100%; height: auto; border-right: none; border-bottom: 2px solid #e2e8f0; padding: 20px; }
+            .right-pane { height: auto; width: 100%; padding: 20px; }
+            body { overflow: auto; }
+            table { display: block; overflow-x: auto; white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-left">
+            <a href="https://moktadirsielts.com" class="back-link">&#8592; Back to Dashboard</a>
+        </div>
+        <div class="header-right">
+            <a href="https://www.youtube.com/@moktadirs-ieltsschool" target="_blank" class="social-icon" title="Subscribe to our YouTube Channel">
+                <svg viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+            </a>
+            <span class="school-name">Moktadir's IELTS School</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="left-pane" id="topic-list"></div>
+        <div class="right-pane">
+            <div class="content-card">
+                <h2 class="topic-title" id="current-topic-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e31837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    Select a Topic
+                </h2>
+                
+                <table id="vocab-table">
+                    <thead>
+                        <tr>
+                            <th width="30%">অর্থ / ব্যবহার (Meaning)</th>
+                            <th width="30%">Band 6 Vocabulary</th>
+                            <th width="40%">Band 8 Alternative</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vocab-body">
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #64748b; padding: 40px;">
+                                Please select a topic from the left menu to start learning.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const vocabData = {
+            "Education": [
+                { meaning: "শিক্ষক", b6: "Teacher", b8: "Educator / Pedagogical professional" },
+                { meaning: "না বুঝে মুখস্থ করা", b6: "Learn by heart / Memorize", b8: "Rote learning / Rote memorization" },
+                { meaning: "স্কুলের পাঠ্য বিষয়", b6: "School subjects", b8: "Academic curriculum / Core curriculum" },
+                { meaning: "বিশ্ববিদ্যালয়ের শিক্ষা", b6: "University education", b8: "Tertiary education / Higher academia" },
+                { meaning: "ভালো শিক্ষা", b6: "Good education", b8: "Comprehensive education / Quality schooling" },
+                { meaning: "স্কুল থেকে ঝরে পড়া", b6: "Drop out of school", b8: "Discontinue formal education" },
+                { meaning: "স্কুলের বাইরের কাজ", b6: "Extra activities", b8: "Extracurricular engagements" },
+                { meaning: "অনলাইনে পড়ালেখা", b6: "Online learning", b8: "Virtual learning / Distance education" },
+                { meaning: "পড়াশোনায় অর্থ বরাদ্দ করা", b6: "Give money to schools", b8: "Allocate educational funding" },
+                { meaning: "দুর্বল বা পিছিয়ে পড়া ছাত্র", b6: "Poor/Weak student", b8: "Underachieving student / Struggling learner" },
+                { meaning: "অত্যন্ত মেধাবী শিক্ষার্থী", b6: "Smart/Clever student", b8: "Intellectually gifted learner" },
+                { meaning: "শিক্ষার্থীদের শাস্তি দেওয়া", b6: "Punish students", b8: "Implement disciplinary measures" },
+                { meaning: "পড়াশোনা শেষে চাকরিতে ঢোকা", b6: "Get a job after study", b8: "Seamless transition to the workforce" },
+                { meaning: "গুরুত্বপূর্ণ দক্ষতা", b6: "Important skill", b8: "Indispensable competence / Crucial proficiency" },
+                { meaning: "পড়াশোনায় মনোযোগ দেওয়া", b6: "Study hard", b8: "Delve into academic pursuits" },
+                { meaning: "স্কুলের নিয়মকানুন", b6: "School rules", b8: "Institutional regulations / Code of conduct" },
+                { meaning: "ব্যবহারিক দক্ষতা", b6: "Practical skills", b8: "Vocational training / Pragmatic competencies" },
+                { meaning: "বিনা বেতনে পড়াশোনা", b6: "Free education", b8: "Universal education / Tuition-free schooling" },
+                { meaning: "পড়াশোনার পরিবেশ", b6: "Learning environment", b8: "Academic atmosphere / Educational ecosystem" },
+                { meaning: "শিক্ষার্থীর ফলাফল", b6: "Student performance", b8: "Scholastic achievement / Academic track record" }
+            ],
+            "Environment": [
+                { meaning: "পরিবেশ দূষণ", b6: "Pollution", b8: "Environmental degradation / Contamination" },
+                { meaning: "ক্ষতিকর", b6: "Harmful", b8: "Detrimental / Deleterious" },
+                { meaning: "রক্ষা করা", b6: "Protect", b8: "Conserve / Preserve / Safeguard" },
+                { meaning: "গাছ কাটা", b6: "Cutting down trees", b8: "Deforestation / Unchecked logging" },
+                { meaning: "মানুষের তৈরি", b6: "Man-made", b8: "Anthropogenic" },
+                { meaning: "বৈশ্বিক উষ্ণতা", b6: "Global warming", b8: "Greenhouse effect / Climate crisis" },
+                { meaning: "আবর্জনা বা বর্জ্য", b6: "Trash / Waste", b8: "Refuse / Effluent / Non-biodegradable waste" },
+                { meaning: "বিলুপ্তপ্রায় প্রাণী", b6: "Endangered animals", b8: "Species threatened with extinction" },
+                { meaning: "প্রাকৃতিক উৎস", b6: "Natural energy", b8: "Renewable energy sources / Sustainable power" },
+                { meaning: "সমাধান করা", b6: "Solve", b8: "Alleviate / Rectify / Mitigate" },
+                { meaning: "খুব খারাপ অবস্থা", b6: "Very bad situation", b8: "Environmental catastrophe / Dire predicament" },
+                { meaning: "অতিরিক্ত ব্যবহার", b6: "Using too much", b8: "Over-exploitation / Depletion of resources" },
+                { meaning: "আবহাওয়া পরিবর্তন", b6: "Weather change", b8: "Climatic shifts / Meteorological fluctuations" },
+                { meaning: "বিষাক্ত বাতাস", b6: "Dirty air", b8: "Atmospheric pollutants / Poor air quality" },
+                { meaning: "প্রাণীর আবাসস্থল", b6: "Animal's home", b8: "Natural habitat / Biome" },
+                { meaning: "ভবিষ্যতের প্রজন্ম", b6: "Future people", b8: "Posterity / Future generations" },
+                { meaning: "সামুদ্রিক জীবন", b6: "Sea life", b8: "Marine ecosystems / Aquatic flora and fauna" },
+                { meaning: "বিষাক্ত", b6: "Poisonous", b8: "Toxic / Noxious" },
+                { meaning: "সচেতনতা", b6: "Awareness", b8: "Environmental literacy / Public consciousness" },
+                { meaning: "বড় পরিবর্তন", b6: "Big change", b8: "Drastic alteration / Radical transformation" }
+            ],
+            "Technology": [
+                { meaning: "নতুন প্রযুক্তি", b6: "New technology", b8: "Cutting-edge technology / State-of-the-art innovation" },
+                { meaning: "পুরনো প্রযুক্তি", b6: "Old technology", b8: "Obsolete technology / Antiquated systems" },
+                { meaning: "প্রযুক্তিতে দক্ষ", b6: "Good at computers", b8: "Tech-savvy / Technologically adept" },
+                { meaning: "যন্ত্রের ব্যবহার", b6: "Machine work", b8: "Automation / Mechanization" },
+                { meaning: "ইন্টারনেটভিত্তিক অপরাধ", b6: "Online crime", b8: "Cybercrime / Digital fraud" },
+                { meaning: "অতিরিক্ত স্ক্রিন দেখা", b6: "Too much screen time", b8: "Excessive screen exposure" },
+                { meaning: "গুরুত্বপূর্ণ যন্ত্র", b6: "Important tool", b8: "Indispensable apparatus / Crucial device" },
+                { meaning: "যুগান্তকারী উন্নতি", b6: "Big change in tech", b8: "Technological breakthrough / Paradigm shift" },
+                { meaning: "ঘরে বসে কাজ করা", b6: "Work from home", b8: "Telecommuting / Remote working" },
+                { meaning: "ব্যবহারের জন্য সহজ", b6: "Easy to use", b8: "User-friendly / Intuitive interface" },
+                { meaning: "সামাজিক বিচ্ছিন্নতা", b6: "Less human connection", b8: "Social isolation / Interpersonal detachment" },
+                { meaning: "কৃত্রিম বুদ্ধিমত্তা", b6: "Artificial intelligence", b8: "Machine learning algorithms" },
+                { meaning: "যান্ত্রিক ত্রুটি", b6: "Tech problem", b8: "Technical glitch / System malfunction" },
+                { meaning: "বর্তমান আধুনিক যুগ", b6: "Modern time", b8: "Contemporary digital era / Tech-driven society" },
+                { meaning: "তথ্য চুরি", b6: "Data theft", b8: "Data breach / Information compromise" },
+                { meaning: "প্রযুক্তির ওপর নির্ভরশীলতা", b6: "Tech addiction", b8: "Digital dependency / Over-reliance on technology" },
+                { meaning: "দ্রুতগতির ইন্টারনেট", b6: "Fast internet", b8: "High-speed broadband / Uninterrupted connectivity" },
+                { meaning: "অনলাইন জগত", b6: "Online world", b8: "Virtual realm / Cyberspace" },
+                { meaning: "যুক্ত স্মার্ট যন্ত্র", b6: "Smart devices", b8: "Interconnected appliances / The Internet of Things (IoT)" },
+                { meaning: "ক্ষতিকর প্রভাব", b6: "Bad side of tech", b8: "Adverse technological impacts / Negative repercussions" }
+            ],
+            "Health & Diet": [
+                { meaning: "অস্বাস্থ্যকর খাবার", b6: "Unhealthy food", b8: "Highly processed foods / Convenience foods" },
+                { meaning: "শারীরিক স্থূলতা", b6: "Overweight", b8: "Obesity / Corpulence" },
+                { meaning: "বসে থাকার জীবনযাপন", b6: "Not moving much", b8: "Sedentary lifestyle / Physical inactivity" },
+                { meaning: "পুষ্টিকর খাবার", b6: "Healthy food", b8: "Wholesome nourishment / Nutrient-dense diet" },
+                { meaning: "দীর্ঘস্থায়ী রোগ", b6: "Long-term sickness", b8: "Chronic condition / Persistent ailment" },
+                { meaning: "মানসিক স্বাস্থ্য", b6: "Mind health", b8: "Psychological well-being / Mental equilibrium" },
+                { meaning: "রোগ প্রতিরোধ ব্যবস্থা", b6: "Stop getting sick", b8: "Preventive medicine / Prophylactic measures" },
+                { meaning: "কায়িক শ্রম", b6: "Physical exercise", b8: "Physical exertion / Cardiovascular activity" },
+                { meaning: "ছোঁয়াচে রোগ", b6: "Catching disease", b8: "Contagious disease / Communicable illness" },
+                { meaning: "স্বাস্থ্যের জন্য ক্ষতিকর", b6: "Bad for health", b8: "Detrimental to health / Deleterious" },
+                { meaning: "গড় আয়ু", b6: "Life time", b8: "Life expectancy / Longevity" },
+                { meaning: "সরকারি স্বাস্থ্যসেবা", b6: "Government hospitals", b8: "Public healthcare provision" },
+                { meaning: "মাত্রাতিরিক্ত খাওয়া", b6: "Eating too much", b8: "Excessive caloric intake / Binge eating" },
+                { meaning: "রোগাক্রান্ত হওয়া", b6: "Get sick", b8: "Contract a disease / Succumb to an illness" },
+                { meaning: "দুর্বল রোগ প্রতিরোধ ক্ষমতা", b6: "Weak body defense", b8: "Compromised immune system / Immunodeficiency" },
+                { meaning: "মহামারী", b6: "Disease everywhere", b8: "Epidemic / Pandemic outbreak" },
+                { meaning: "চিকিৎসা পদ্ধতি", b6: "Medical treatment", b8: "Medical intervention / Therapeutic procedures" },
+                { meaning: "সর্বোত্তম সুস্বাস্থ্য", b6: "Good health", b8: "Optimal physical condition / Holistic well-being" },
+                { meaning: "অপুষ্টি", b6: "Lack of good food", b8: "Malnutrition / Dietary deficiency" },
+                { meaning: "স্বাস্থ্যসচেতনতা", b6: "Knowing about health", b8: "Health literacy / Dietary consciousness" }
+            ],
+            "Crime & Punishment": [
+                { meaning: "আইন ভঙ্গ করা", b6: "Break the law", b8: "Commit an offense / Violate the law" },
+                { meaning: "অপরাধী", b6: "Criminal", b8: "Offender / Perpetrator / Lawbreaker" },
+                { meaning: "কারাগারে রাখা", b6: "Put in prison", b8: "Incarceration / Imprisonment" },
+                { meaning: "ছোটখাটো অপরাধ", b6: "Small crime", b8: "Petty crime / Minor infraction" },
+                { meaning: "গুরুতর অপরাধ", b6: "Big crime", b8: "Heinous crime / Grave offense" },
+                { meaning: "আবার অপরাধ করা", b6: "Doing crime again", b8: "Recidivism / Reoffending" },
+                { meaning: "শাস্তি", b6: "Punishment", b8: "Penalty / Sanction / Retribution" },
+                { meaning: "ভয় দেখিয়ে অপরাধ কমানো", b6: "Stop crime by fear", b8: "Deterrence / Deterrent effect" },
+                { meaning: "অপরাধী শোধরানো", b6: "Help criminal change", b8: "Rehabilitation / Reformation" },
+                { meaning: "কিশোর অপরাধ", b6: "Young criminal", b8: "Juvenile delinquency" },
+                { meaning: "কঠোর শাস্তি", b6: "Harsh punishment", b8: "Draconian measures / Stringent penalties" },
+                { meaning: "বিকল্প শাস্তি", b6: "Non-prison punishment", b8: "Community service / Non-custodial sentencing" },
+                { meaning: "অপরাধের কারণ", b6: "Reason for crime", b8: "Root cause of criminal behavior" },
+                { meaning: "অপরাধীকে ঘৃণা করা", b6: "Hate criminals", b8: "Social stigmatization of ex-convicts" },
+                { meaning: "জেলখানার পরিবেশ", b6: "Prison environment", b8: "Penal environment / Correctional facility" },
+                { meaning: "আইন প্রয়োগকারী সংস্থা", b6: "Police / Law force", b8: "Law enforcement agencies / Authorities" },
+                { meaning: "বিচার করা", b6: "Give judgment", b8: "Adjudicate / Pass a verdict" },
+                { meaning: "অপরাধের শিকার হওয়া", b6: "Victim of crime", b8: "Victimization" },
+                { meaning: "গুরুতর অপরাধের জেল", b6: "Life in prison", b8: "Custodial sentence / Life imprisonment" },
+                { meaning: "অপরাধের হার", b6: "Crime rate", b8: "Incidence of crime" }
+            ],
+            "Work & Career": [
+                { meaning: "চাকরি পাওয়া", b6: "Get a job", b8: "Secure employment" },
+                { meaning: "উচ্চ বেতন", b6: "High salary", b8: "Lucrative remuneration / Handsome compensation" },
+                { meaning: "কাজের প্রতি সন্তুষ্টি", b6: "Happy with job", b8: "Occupational fulfillment" },
+                { meaning: "মিলেমিশে কাজ করা", b6: "Working together", b8: "Collaborative synergy" },
+                { meaning: "চাকরি হারানো", b6: "Lose job / Fired", b8: "Made redundant / Terminated" },
+                { meaning: "উন্নতি করা", b6: "Promotion", b8: "Career progression / Ascend the corporate ladder" },
+                { meaning: "কঠোর পরিশ্রমী কর্মী", b6: "Hard-working", b8: "Industrious / Diligent professional" },
+                { meaning: "চাকরির বাজার", b6: "Job market", b8: "Employment landscape" },
+                { meaning: "কাজের চাপে অবসাদ", b6: "Tired from work", b8: "Occupational burnout" },
+                { meaning: "কর্ম ও ব্যক্তিগত জীবনের ভারসাম্য", b6: "Balance work and life", b8: "Work-life equilibrium" },
+                { meaning: "চাকরি পরিবর্তন করা", b6: "Changing jobs", b8: "Career transitioning / Job-hopping" },
+                { meaning: "অনুকূল পরিবেশ", b6: "Good workplace", b8: "Conducive work environment" },
+                { meaning: "ঊর্ধ্বতন কর্মকর্তা", b6: "Boss / Leader", b8: "Managerial personnel / Executive authority" },
+                { meaning: "কর্মী নিয়োগ", b6: "Find workers", b8: "Talent acquisition / Recruitment" },
+                { meaning: "দাপ্তরিক কর্মী", b6: "Office worker", b8: "White-collar professional" },
+                { meaning: "কায়িক শ্রমজীবী", b6: "Physical worker", b8: "Manual laborer / Blue-collar worker" },
+                { meaning: "পেশাগত দক্ষতা", b6: "Job skills", b8: "Professional competencies / Vocational skills" },
+                { meaning: "চাকরির নিশ্চয়তা", b6: "Safe job", b8: "Employment stability" },
+                { meaning: "ঘরে বসে কাজ", b6: "Work from home", b8: "Telecommuting" },
+                { meaning: "সমান বেতন", b6: "Equal pay", b8: "Wage parity / Equitable remuneration" }
+            ],
+            "Government & Society": [
+                { meaning: "সরকার", b6: "Government", b8: "Governing bodies / State apparatus" },
+                { meaning: "সাধারণ মানুষ", b6: "Public / Citizens", b8: "The general populace / The citizenry" },
+                { meaning: "সরকারি খরচ", b6: "Spend money", b8: "Public expenditure / Allocation of funds" },
+                { meaning: "রাস্তাঘাট ও ভবন", b6: "Roads and buildings", b8: "Public infrastructure / Civic amenities" },
+                { meaning: "অসহায় মানুষ", b6: "Poor people", b8: "Marginalized communities / Disadvantaged groups" },
+                { meaning: "ধনী ও গরিবের বৈষম্য", b6: "Gap between rich and poor", b8: "Wealth disparity / Socioeconomic divide" },
+                { meaning: "সামাজিক নিয়ম", b6: "Social rules", b8: "Societal conventions / Social norms" },
+                { meaning: "সরকারি আর্থিক সাহায্য", b6: "Government help", b8: "State subsidies / Social welfare" },
+                { meaning: "আইন তৈরি করা", b6: "Make laws", b8: "Enact legislation / Formulate policies" },
+                { meaning: "সমস্যার সমাধান করা", b6: "Solve problems", b8: "Address societal issues / Tackle civic challenges" },
+                { meaning: "নাগরিক দায়িত্ব", b6: "Citizen duties", b8: "Civic responsibilities / Civic obligations" },
+                { meaning: "জীবনযাত্রার মান", b6: "Standard of living", b8: "Quality of life / Living standards" },
+                { meaning: "বয়স্ক জনসংখ্যা", b6: "Old people", b8: "Aging population / The elderly demographic" },
+                { meaning: "বৈষম্য বা পক্ষপাতিত্ব", b6: "Unfairness", b8: "Systemic bias / Institutional inequality" },
+                { meaning: "রাজনৈতিক নেতা", b6: "Political leaders", b8: "Policymakers / Bureaucrats" },
+                { meaning: "সরকারি কাজ", b6: "Government jobs", b8: "Public administration / Bureaucratic functions" },
+                { meaning: "কর দেওয়া", b6: "Pay taxes", b8: "Fulfill tax obligations / Tax contributions" },
+                { meaning: "সামাজিক অগ্রগতি", b6: "Development", b8: "Societal advancement / National progress" },
+                { meaning: "মানবাধিকার", b6: "Human rights", b8: "Civil liberties / Fundamental rights" },
+                { meaning: "জনসচেতনতা", b6: "Make people know", b8: "Public awareness / Civic consciousness" }
+            ],
+            "Globalization": [
+                { meaning: "সারা বিশ্ব জুড়ে", b6: "All over the world", b8: "Worldwide / Global scale" },
+                { meaning: "পরস্পর নির্ভরশীল", b6: "Dependent on each other", b8: "Interdependent / Interconnected" },
+                { meaning: "সংস্কৃতির মিশ্রণ", b6: "Mixing of cultures", b8: "Cultural homogenization / Cultural fusion" },
+                { meaning: "বড় কোম্পানি", b6: "Big companies", b8: "Multinational corporations / Global conglomerates" },
+                { meaning: "মানুষের চলাচল", b6: "Moving people", b8: "International migration / Human mobility" },
+                { meaning: "দ্রুত যোগাযোগ", b6: "Fast communication", b8: "Instantaneous global connectivity" },
+                { meaning: "ঐতিহ্য ধরে রাখা", b6: "Keep traditions", b8: "Preserve cultural heritage" },
+                { meaning: "স্থানীয় বাজার কমে যাওয়া", b6: "Local products suffering", b8: "Erosion of local markets" },
+                { meaning: "জীবনযাত্রা একরকম হয়ে যাওয়া", b6: "Everyone living the same", b8: "Standardization of lifestyles" },
+                { meaning: "বাণিজ্য", b6: "Trading", b8: "International commerce / Cross-border trade" },
+                { meaning: "তথ্যের বিনিময়", b6: "Sharing info", b8: "Knowledge exchange / Information dissemination" },
+                { meaning: "বৈশ্বিক সমস্যা", b6: "World problem", b8: "Global crisis / Transnational issue" },
+                { meaning: "দেশীয় সংস্কৃতি হারানো", b6: "Losing local culture", b8: "Cultural erosion / Loss of indigenous identity" },
+                { meaning: "বিদেশি পণ্য ব্যবহার", b6: "Using foreign goods", b8: "Importing foreign commodities" },
+                { meaning: "বিশ্বগ্রাম", b6: "World is a village", b8: "Global village" },
+                { meaning: "অন্য দেশে যাওয়া", b6: "Travel to other countries", b8: "Global mobility / Cross-cultural travel" },
+                { meaning: "সংস্কৃতির আধিপত্য", b6: "One culture dominates", b8: "Cultural hegemony / Westernization" },
+                { meaning: "টেকসই উন্নয়ন", b6: "Long-term growth", b8: "Sustainable global development" },
+                { meaning: "পারস্পরিক সহযোগিতা", b6: "Working together", b8: "International cooperation / Collaborative efforts" },
+                { meaning: "ডিজিটাল বিপ্লব", b6: "Online revolution", b8: "Digital transformation / Technological integration" }
+            ],
+            "Family & Children": [
+                { meaning: "শিশুদের বেড়ে ওঠা", b6: "Bringing up children", b8: "Upbringing / Child-rearing" },
+                { meaning: "বড় হওয়া", b6: "Grow up", b8: "Mature / Reach adulthood" },
+                { meaning: "বাবা-মায়ের ভূমিকা", b6: "Parents' job", b8: "Parental responsibilities / Parental guidance" },
+                { meaning: "শিশুদের ওপর প্রভাব", b6: "Effect on kids", b8: "Impact on child development" },
+                { meaning: "পরিবারের বড়রা", b6: "Old people in family", b8: "Elders / Senior members" },
+                { meaning: "ছোটবেলা", b6: "Childhood", b8: "Formative years" },
+                { meaning: "পরিবারের সাথে থাকা", b6: "Living with family", b8: "Multigenerational living" },
+                { meaning: "আত্মীয়-স্বজন", b6: "Relatives", b8: "Extended family / Kinship" },
+                { meaning: "নিয়মকানুনের অভাব", b6: "Parents not strict", b8: "Permissive parenting" },
+                { meaning: "খুব কড়া নিয়ম", b6: "Strict parents", b8: "Authoritarian parenting" },
+                { meaning: "কিছু শেখানো", b6: "Teach values", b8: "Impart moral values / Instill ethics" },
+                { meaning: "বয়সের ব্যবধান", b6: "Age gap", b8: "Generation gap" },
+                { meaning: "চরিত্রের গঠন", b6: "How they become", b8: "Personality development" },
+                { meaning: "পরিবারের বন্ধন", b6: "Family love/bond", b8: "Familial bond / Emotional connection" },
+                { meaning: "কাজ করা মা-বাবা", b6: "Working parents", b8: "Dual-career families" },
+                { meaning: "একার হাতে সন্তান লালন", b6: "Raising kids alone", b8: "Single parenting" },
+                { meaning: "ভালো উদাহরণ হওয়া", b6: "Being a good example", b8: "Set a positive role model" },
+                { meaning: "মানসিক স্বাস্থ্যের যত্ন", b6: "Care for mind", b8: "Emotional support / Psychological well-being" },
+                { meaning: "শৃঙ্খল শেখানো", b6: "Discipline", b8: "Disciplinary measures / Instilling discipline" },
+                { meaning: "পরিবারের দায়িত্ব", b6: "Family duty", b8: "Familial obligations" }
+            ],
+            "Media & Advertising": [
+                { meaning: "বিজ্ঞাপন", b6: "Advertisement / Ad", b8: "Promotional campaigns / Commercial solicitation" },
+                { meaning: "সংবাদপত্র", b6: "Media / News", b8: "Mass media / Journalistic outlets" },
+                { meaning: "মানুষকে বিশ্বাস করানো", b6: "Make people believe", b8: "Persuade / Influence consumer behavior" },
+                { meaning: "ভুল তথ্য", b6: "Wrong information", b8: "Misinformation / Deceptive content" },
+                { meaning: "অতিরিক্ত কেনাকাটা", b6: "Buy too much", b8: "Consumerism / Compulsive consumption" },
+                { meaning: "সব জায়গায় বিজ্ঞাপন", b6: "Ads everywhere", b8: "Omnipresent advertising / Market saturation" },
+                { meaning: "অনলাইন মিডিয়া", b6: "Online media", b8: "Digital platforms / Virtual media outlets" },
+                { meaning: "প্রচার করা", b6: "Show something to people", b8: "Promote / Endorse" },
+                { meaning: "সেন্সর করা", b6: "Stop something being shown", b8: "Censorship / Content restriction" },
+                { meaning: "মতামত তৈরি করা", b6: "Shape opinions", b8: "Mold public perception / Influence public opinion" },
+                { meaning: "বাড়িয়ে বলা", b6: "Exaggerate", b8: "Sensationalism / Exaggerated claims" },
+                { meaning: "নজর কাড়া", b6: "Catch attention", b8: "Captivate the audience / Garner attention" },
+                { meaning: "বিশেষ গোষ্ঠীকে লক্ষ্য করা", b6: "Target audience", b8: "Targeted demographic / Specific consumer segment" },
+                { meaning: "খ্যাতি বা ব্র্যান্ড", b6: "Famous brand", b8: "Brand recognition / Corporate image" },
+                { meaning: "আগ্রহের বিষয়", b6: "Interesting topics", b8: "Engaging content / Captivating subject matter" },
+                { meaning: "সংবাদপত্রের স্বাধীনতা", b6: "Freedom of press", b8: "Editorial independence / Press freedom" },
+                { meaning: "মিথ্যে প্রতিশ্রুতি", b6: "Fake promises", b8: "Deceptive marketing practices" },
+                { meaning: "বিজ্ঞাপনের প্রভাব", b6: "Effect of ads", b8: "Psychosomatic impact of advertising" },
+                { meaning: "বিশ্বাসযোগ্যতা", b6: "Trustworthiness", b8: "Credibility / Authenticity" },
+                { meaning: "ডিজিটাল মিডিয়ার প্রভাব", b6: "Impact of internet", b8: "The ubiquitous nature of digital media" }
+            ],
+            "Animals": [
+                { meaning: "বিলুপ্ত হওয়া", b6: "Go extinct", b8: "Face extinction / Become extinct" },
+                { meaning: "প্রাকৃতিক আবাসস্থল", b6: "Animal's home", b8: "Natural habitat / Ecological niche" },
+                { meaning: "চিড়িয়াখানা", b6: "Zoo", b8: "Zoological garden / Captivity" },
+                { meaning: "পরীক্ষা করা", b6: "Animal testing", b8: "Vivisection / Animal experimentation" },
+                { meaning: "বন্যপ্রাণী সংরক্ষণ", b6: "Save wild animals", b8: "Wildlife conservation / Preservation of fauna" },
+                { meaning: "অধিকার", b6: "Animal rights", b8: "Animal welfare / Ethical treatment of animals" },
+                { meaning: "বিলুপ্তপ্রায়", b6: "Endangered", b8: "Critically endangered / Threatened species" },
+                { meaning: "মানুষের নিষ্ঠুরতা", b6: "Cruelty", b8: "Anthropogenic cruelty / Maltreatment" },
+                { meaning: "বনের পশু", b6: "Wild animals", b8: "Wildlife / Fauna" },
+                { meaning: "ভারসাম্য রক্ষা", b6: "Balance nature", b8: "Maintain ecological equilibrium" },
+                { meaning: "প্রাকৃতিক শিকারি", b6: "Hunter (in nature)", b8: "Predator" },
+                { meaning: "শিকার করা", b6: "Hunting", b8: "Poaching (illegal) / Trophy hunting" },
+                { meaning: "পশুসম্পদ", b6: "Animal farming", b8: "Livestock rearing / Animal husbandry" },
+                { meaning: "অভয়ারণ্য", b6: "Animal sanctuary", b8: "Wildlife refuge / Protected reserve" },
+                { meaning: "খাদ্য শৃঙ্খল", b6: "Food chain", b8: "Trophic cascade / Ecosystem food web" },
+                { meaning: "প্রজাতি", b6: "Type of animal", b8: "Species / Biodiversity" },
+                { meaning: "নিষ্ঠুর আচরণ", b6: "Treat badly", b8: "Inflict suffering / Inhumane treatment" },
+                { meaning: "গৃহপালিত প্রাণী", b6: "Pet / Domestic animal", b8: "Domesticated species" },
+                { meaning: "মানুষের হস্তক্ষেপ", b6: "Human interference", b8: "Anthropogenic impact" },
+                { meaning: "অধিকার আন্দোলন", b6: "Protecting animals", b8: "Advocacy for animal rights" }
+            ],
+            "Transport & Infrastructure": [
+                { meaning: "যানজট", b6: "Traffic jam", b8: "Traffic congestion / Gridlock" },
+                { meaning: "যাতায়াত করা", b6: "Commute / Travel", b8: "Daily commute / Transit" },
+                { meaning: "সরকারি গণপরিবহন", b6: "Public transport", b8: "Public transit system / Mass transit infrastructure" },
+                { meaning: "রাস্তাঘাট ও ব্রিজ", b6: "Roads and bridges", b8: "Physical infrastructure / Civil engineering projects" },
+                { meaning: "ব্যক্তিগত গাড়ি", b6: "Private car", b8: "Private vehicles / Personal automobiles" },
+                { meaning: "দূষণ ছড়ানো", b6: "Create pollution", b8: "Carbon emission / Environmental footprint" },
+                { meaning: "শহুরে এলাকা", b6: "City area", b8: "Urban area / Metropolitan region" },
+                { meaning: "শহরের ছড়িয়ে পড়া", b6: "City spreading", b8: "Urban sprawl" },
+                { meaning: "নতুন রাস্তা বানানো", b6: "Building new roads", b8: "Infrastructure development / Expansion of road networks" },
+                { meaning: "সুবিধা", b6: "Good transport links", b8: "Seamless connectivity / Integrated transport network" },
+                { meaning: "ভিড় বা গাদাগাদি", b6: "Crowded", b8: "Overcrowded / High-density transit" },
+                { meaning: "যাতায়াতের মাধ্যম", b6: "Way of travel", b8: "Mode of transportation" },
+                { meaning: "যাতায়াতের খরচ", b6: "Cost of travel", b8: "Transit costs / Operational expenditure" },
+                { meaning: "সময় বাঁচানো", b6: "Save time", b8: "Enhance efficiency / Reduce travel time" },
+                { meaning: "আধুনিক করা", b6: "Upgrade", b8: "Modernize / Renovate / Revamp" },
+                { meaning: "অবকাঠামোগত সীমাবদ্ধতা", b6: "Bad infrastructure", b8: "Infrastructure bottlenecks / Structural limitations" },
+                { meaning: "পরিবেশবান্ধব যাতায়াত", b6: "Green travel", b8: "Sustainable mobility / Eco-friendly transport" },
+                { meaning: "সাইকেল লেন", b6: "Bicycle paths", b8: "Dedicated cycling infrastructure" },
+                { meaning: "নিয়ন্ত্রণ", b6: "Managing traffic", b8: "Traffic management systems / Flow optimization" },
+                { meaning: "সরকারি বাজেট", b6: "Government funding", b8: "Capital investment / Public sector spending" }
+            ],
+            "Sports & Leisure": [
+                { meaning: "খেলাধুলা করা", b6: "Play sports", b8: "Engage in physical activity / Participate in athletics" },
+                { meaning: "অবসর সময়", b6: "Free time", b8: "Leisure time / Recreational pursuits" },
+                { meaning: "শরীর সুস্থ রাখা", b6: "Stay fit", b8: "Maintain physical well-being / Optimize fitness" },
+                { meaning: "দলগত খেলা", b6: "Team game", b8: "Collective sport / Team-based competition" },
+                { meaning: "পেশাদার খেলোয়াড়", b6: "Professional player", b8: "Professional athlete / Elite competitor" },
+                { meaning: "বিনোদনমূলক কাজ", b6: "Fun activities", b8: "Recreational activities / Leisure endeavors" },
+                { meaning: "বড় টুর্নামেন্ট", b6: "Big tournament", b8: "Major international sporting event" },
+                { meaning: "অনেক টাকা আয়", b6: "High salary", b8: "Lucrative endorsement deals / Substantial remuneration" },
+                { meaning: "প্রতিযোগিতামূলক মনোভাব", b6: "Competitive spirit", b8: "Competitive zeal / Rivalry" },
+                { meaning: "অবসাদ", b6: "Tired from sports", b8: "Athletic burnout / Physical exhaustion" },
+                { meaning: "অলস জীবনযাপন", b6: "Lazy lifestyle", b8: "Sedentary lifestyle" },
+                { meaning: "বিনোদনের অভাব", b6: "Lack of fun", b8: "Lack of recreational avenues" },
+                { meaning: "সুস্থ থাকার উপায়", b6: "Way to be healthy", b8: "Avenue for physical rejuvenation" },
+                { meaning: "খেলার সুবিধা", b6: "Good facilities", b8: "State-of-the-art sporting infrastructure" },
+                { meaning: "জনপ্রিয়তা", b6: "Popularity of sports", b8: "Prominence of athletics" },
+                { meaning: "উন্নতি", b6: "Improve body & mind", b8: "Holistic health improvement" },
+                { meaning: "অংশগ্রহণ করা", b6: "Take part", b8: "Involve in / Participate actively" },
+                { meaning: "মানসিক প্রশান্তি", b6: "Mental peace", b8: "Mental relaxation / Psychological recuperation" },
+                { meaning: "খেলার মাঠ", b6: "Playground", b8: "Sporting facility / Arena / Playing field" },
+                { meaning: "জীবনের আনন্দ", b6: "Enjoyment of life", b8: "Enrichment of life / Quality of life" }
+            ],
+            "Arts & Culture": [
+                { meaning: "পুরনো ঐতিহ্য", b6: "Old tradition", b8: "Cultural heritage / Ancestral customs" },
+                { meaning: "শিল্পকলা রক্ষা করা", b6: "Save art", b8: "Preserving cultural integrity / Safeguarding artistic legacy" },
+                { meaning: "সরকারি অর্থায়ন", b6: "Government money", b8: "Public funding / State subsidies" },
+                { meaning: "স্থানীয় সংস্কৃতি", b6: "Local culture", b8: "Indigenous culture / Regional traditions" },
+                { meaning: "বিলুপ্ত হওয়া সংস্কৃতি", b6: "Lost culture", b8: "Erosion of cultural identity" },
+                { meaning: "আধুনিক শিল্প", b6: "New art", b8: "Contemporary art" },
+                { meaning: "সৃষ্টিশীলতা", b6: "Creativity", b8: "Artistic ingenuity / Creative expression" },
+                { meaning: "ঐতিহ্যবাহী উৎসব", b6: "Traditional festival", b8: "Cultural festivity / Commemorative events" },
+                { meaning: "শৈল্পিক দক্ষতা", b6: "Art skill", b8: "Aesthetic proficiency / Artistic prowess" },
+                { meaning: "সংস্কৃতির বিনিময়", b6: "Cultural exchange", b8: "Intercultural dialogue" },
+                { meaning: "সরকারি সহায়তা", b6: "Help art", b8: "Allocate funds to the arts / Support artistic endeavors" },
+                { meaning: "সংস্কৃতির প্রভাব", b6: "Culture's impact", b8: "Sociocultural influence" },
+                { meaning: "বিশ্বব্যাপী পরিচিতি", b6: "Known worldwide", b8: "Global cultural recognition" },
+                { meaning: "শিল্পকলার মূল্য", b6: "Value of art", b8: "Intrinsic value of the arts" },
+                { meaning: "পরিবর্তনশীল সংস্কৃতি", b6: "Changing culture", b8: "Dynamic cultural landscape" },
+                { meaning: "একঘেয়েমি", b6: "Same culture", b8: "Cultural homogenization" },
+                { meaning: "সংস্কৃতির গভীরতা", b6: "Deep culture", b8: "Cultural depth / Richness of heritage" },
+                { meaning: "শিল্পকলা বা গান-বাজনা", b6: "Performance arts", b8: "Performing arts / Creative media" },
+                { meaning: "ঐতিহ্য ধরে রাখা", b6: "Keep past alive", b8: "Maintaining cultural continuity" },
+                { meaning: "ঐতিহাসিক নিদর্শন", b6: "Old objects", b8: "Historical artifacts" }
+            ]
+        };
+
+        const topicListContainer = document.getElementById('topic-list');
+        const vocabBody = document.getElementById('vocab-body');
+        const currentTopicTitle = document.getElementById('current-topic-title');
+
+        // Render topics
+        function renderTopics() {
+            Object.keys(vocabData).forEach((topic, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'topic-btn';
+                btn.textContent = `${index + 1}. ${topic}`;
+                btn.onclick = () => loadVocab(topic, btn);
+                topicListContainer.appendChild(btn);
+            });
+        }
+
+        // Load vocabulary
+        function loadVocab(topic, btnElement) {
+            document.querySelectorAll('.topic-btn').forEach(btn => btn.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+
+            currentTopicTitle.innerHTML = `
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e31837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                ${topic} Vocabulary (${vocabData[topic].length} Words)
+            `;
+
+            vocabBody.innerHTML = '';
+            const words = vocabData[topic];
+            
+            words.forEach(word => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="bengali-text">${word.meaning || word.balancing || ''}</td>
+                    <td class="band6-text">${word.b6}</td>
+                    <td><span class="band8-text">${word.b8}</span></td>
+                `;
+                vocabBody.appendChild(tr);
+            });
+        }
+
+        // Initialize App
+        window.onload = renderTopics;
+
+    </script>
+</body>
+</html>

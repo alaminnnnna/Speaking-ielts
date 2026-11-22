@@ -1,0 +1,792 @@
+[
+  {
+    "id": "svocab-discourse-markers-and-fillers",
+    "slug": "discourse-markers-and-fillers",
+    "topic": "Discourse Markers & Fillers",
+    "words": [
+      {
+        "meaning": "সত্যি বলতে কি",
+        "b6": "Actually",
+        "b8": "To be completely honest / Truth be told",
+        "example": "To be completely honest, I wasn't keen on reading until my late teens."
+      },
+      {
+        "meaning": "মূলত / মোটের ওপর",
+        "b6": "Basically",
+        "b8": "By and large / Broadly speaking",
+        "example": "By and large, public transit has become far more reliable over the past decade."
+      },
+      {
+        "meaning": "বিশেষ করে",
+        "b6": "Especially",
+        "b8": "Particularly / Most notably",
+        "example": "I love coastal towns, most notably because the sea breeze calms my mind."
+      },
+      {
+        "meaning": "অন্যদিকে",
+        "b6": "On the other hand",
+        "b8": "Having said that / That being said",
+        "example": "Remote work saves hours of commuting. That being said, it can feel isolating."
+      },
+      {
+        "meaning": "উদাহরণস্বরূপ",
+        "b6": "For example",
+        "b8": "Take, for instance / A case in point is",
+        "example": "A case in point is how smartphone apps have transformed daily banking."
+      },
+      {
+        "meaning": "আসল কথা হলো",
+        "b6": "The main thing is",
+        "b8": "The bottom line is / What it boils down to is",
+        "example": "What it boils down to is whether people feel safe walking at night."
+      },
+      {
+        "meaning": "একটু আলাদা প্রসঙ্গে",
+        "b6": "Also",
+        "b8": "On top of that / Coupled with that",
+        "example": "It's affordable, and coupled with that, the service is consistently warm."
+      },
+      {
+        "meaning": "আমার অভিজ্ঞতা থেকে",
+        "b6": "From my experience",
+        "b8": "In my own experience / From what I've observed",
+        "example": "From what I've observed, younger learners pick up accents remarkably fast."
+      },
+      {
+        "meaning": "যাই হোক",
+        "b6": "Anyway",
+        "b8": "Be that as it may / Either way",
+        "example": "Be that as it may, I still prefer paperbacks on a long flight."
+      },
+      {
+        "meaning": "সব মিলিয়ে",
+        "b6": "Finally / In the end",
+        "b8": "All things considered / At the end of the day",
+        "example": "All things considered, it was a turning point in how I manage my time."
+      },
+      {
+        "meaning": "সন্দেহাতীতভাবে",
+        "b6": "Of course",
+        "b8": "Needless to say / Undoubtedly",
+        "example": "Needless to say, preparation makes a dramatic difference during interviews."
+      },
+      {
+        "meaning": "অবাক করার মতো বিষয় হলো",
+        "b6": "Surprisingly",
+        "b8": "Interestingly enough / Oddly enough",
+        "example": "Interestingly enough, my grandmother is more tech-savvy than most of my cousins."
+      }
+    ]
+  },
+  {
+    "id": "svocab-idioms-by-topic",
+    "slug": "idioms-by-topic",
+    "topic": "Idioms by Topic",
+    "words": [
+      {
+        "meaning": "খুব শান্ত ও প্রশান্তিময় (পরিবেশ)",
+        "b6": "Very quiet and peaceful",
+        "b8": "A breath of fresh air",
+        "example": "Leaving the noisy city for the lakeside felt like a breath of fresh air."
+      },
+      {
+        "meaning": "ব্যস্ততার মধ্যে দিন কাটানো (কাজ)",
+        "b6": "Very busy at work",
+        "b8": "Up to my ears in work",
+        "example": "I've been up to my ears in deadlines all week, so I barely slept."
+      },
+      {
+        "meaning": "খুব সহজে কিছু শেখা (শিক্ষা)",
+        "b6": "Learn very easily",
+        "b8": "Pick it up in no time",
+        "example": "Once I practiced every morning, I picked up conversational phrasing in no time."
+      },
+      {
+        "meaning": "টাকা অপচয় না করে সাশ্রয়ী হওয়া (অর্থ)",
+        "b6": "Very cheap / affordable",
+        "b8": "Won't break the bank",
+        "example": "Cooking with local seasonal ingredients tastes great and won't break the bank."
+      },
+      {
+        "meaning": "সবসময় প্রাণবন্ত বা হাসিখুশি (মানুষ)",
+        "b6": "Very friendly and cheerful",
+        "b8": "The life and soul of the party",
+        "example": "My uncle is always the life and soul of the party whenever relatives gather."
+      },
+      {
+        "meaning": "কঠিন সময়ের জন্য সঞ্চয় করা (অর্থ)",
+        "b6": "Save money for emergencies",
+        "b8": "Save for a rainy day",
+        "example": "My parents always taught me to put aside a little for a rainy day."
+      },
+      {
+        "meaning": "প্রযুক্তিতে একদম নতুন বা আধুনিক",
+        "b6": "Very modern",
+        "b8": "Ahead of the curve",
+        "example": "Universities that teach data literacy early stay ahead of the curve."
+      },
+      {
+        "meaning": "মন থেকে শান্তি পাওয়া (স্বাস্থ্য)",
+        "b6": "Relax completely",
+        "b8": "Unwind and recharge my batteries",
+        "example": "An evening jog helps me unwind and recharge my batteries after work."
+      },
+      {
+        "meaning": "অল্প সময়ের মধ্যেই ঘটা (স্মৃতি)",
+        "b6": "Happened very quickly",
+        "b8": "In the blink of an eye",
+        "example": "Three years of college seemed to vanish in the blink of an eye."
+      },
+      {
+        "meaning": "দুই দিক থেকেই ভালো সুবিধা পাওয়া",
+        "b6": "Have both advantages",
+        "b8": "Get the best of both worlds",
+        "example": "Hybrid work lets employees get the best of both worlds."
+      },
+      {
+        "meaning": "কথার সাথে মিল থাকা / একমত হওয়া",
+        "b6": "Agree completely",
+        "b8": "See eye to eye",
+        "example": "Even though we're close friends, we don't always see eye to eye on films."
+      },
+      {
+        "meaning": "খুব কম ঘটা (অভ্যাস)",
+        "b6": "Almost never",
+        "b8": "Once in a blue moon",
+        "example": "I watch live television once in a blue moon nowadays."
+      }
+    ]
+  },
+  {
+    "id": "svocab-collocations",
+    "slug": "collocations",
+    "topic": "Collocations",
+    "words": [
+      {
+        "meaning": "দীর্ঘস্থায়ী প্রভাব ফেলা",
+        "b6": "Have a big effect",
+        "b8": "Leave a lasting impression",
+        "example": "That teacher's patience left a lasting impression on everyone in class."
+      },
+      {
+        "meaning": "চাপ কমানো",
+        "b6": "Reduce stress",
+        "b8": "Alleviate pressure / Relieve stress",
+        "example": "Regular outdoor walks help alleviate pressure before major exams."
+      },
+      {
+        "meaning": "গুরুত্বপূর্ণ সিদ্ধান্ত নেওয়া",
+        "b6": "Make a big decision",
+        "b8": "Reach a pivotal decision",
+        "example": "After months of research, we reached a pivotal decision to relocate."
+      },
+      {
+        "meaning": "স্বপ্ন পূরণ করা",
+        "b6": "Make a dream true",
+        "b8": "Fulfill a lifelong ambition",
+        "example": "Opening a community library helped him fulfill a lifelong ambition."
+      },
+      {
+        "meaning": "সমস্যা সমাধান করা",
+        "b6": "Fix a problem",
+        "b8": "Tackle an underlying issue",
+        "example": "Better buses alone won't tackle the underlying issue of unplanned parking."
+      },
+      {
+        "meaning": "উচ্চ মানের সেবা দেওয়া",
+        "b6": "Give good service",
+        "b8": "Deliver top-notch service",
+        "example": "Small neighborhood cafes often deliver remarkably top-notch service."
+      },
+      {
+        "meaning": "জ্ঞান বাড়ানো",
+        "b6": "Learn more things",
+        "b8": "Broaden one's horizons",
+        "example": "Travelling independently is one of the fastest ways to broaden your horizons."
+      },
+      {
+        "meaning": "ভালো সম্পর্ক গড়ে তোলা",
+        "b6": "Make good friends",
+        "b8": "Forge meaningful connections",
+        "example": "Volunteering makes it effortless to forge meaningful connections."
+      },
+      {
+        "meaning": "বাজে অভ্যাস ছাড়া",
+        "b6": "Stop a bad habit",
+        "b8": "Break a deep-rooted habit",
+        "example": "It takes steady effort to break a deep-rooted habit like late-night scrolling."
+      },
+      {
+        "meaning": "পরিবেশের ভারসাম্য নষ্ট করা",
+        "b6": "Damage nature",
+        "b8": "Disrupt the ecological balance",
+        "example": "Unregulated dumping can severely disrupt the ecological balance of rivers."
+      },
+      {
+        "meaning": "নিজের দক্ষতা শাণিত করা",
+        "b6": "Improve skills",
+        "b8": "Hone one's craft",
+        "example": "She spent five years practicing daily to hone her craft as a designer."
+      },
+      {
+        "meaning": "গুরুত্বপূর্ণ ভূমিকা পালন করা",
+        "b6": "Be very important",
+        "b8": "Play an instrumental role",
+        "example": "Local parks play an instrumental role in keeping urban neighborhoods livable."
+      }
+    ]
+  },
+  {
+    "id": "svocab-phrasal-verbs",
+    "slug": "phrasal-verbs",
+    "topic": "Phrasal Verbs",
+    "words": [
+      {
+        "meaning": "আকস্মিক দেখা হওয়া",
+        "b6": "Meet unexpectedly",
+        "b8": "Bump into / Run into",
+        "example": "Last week I bumped into an old high-school classmate on the train."
+      },
+      {
+        "meaning": "কোনো শখ বা কাজ শুরু করা",
+        "b6": "Start a hobby",
+        "b8": "Take up",
+        "example": "I decided to take up sketching during the monsoon season."
+      },
+      {
+        "meaning": "মেনে নেওয়া বা সহ্য করা",
+        "b6": "Tolerate",
+        "b8": "Put up with",
+        "example": "Commuters shouldn't have to put up with unreliable schedules every morning."
+      },
+      {
+        "meaning": "সমস্যা সমাধান বের করা",
+        "b6": "Find a solution",
+        "b8": "Iron out / Figure out",
+        "example": "Our team needed an extra afternoon to iron out the remaining glitches."
+      },
+      {
+        "meaning": "স্মৃতি মনে করা",
+        "b6": "Remember the past",
+        "b8": "Look back on",
+        "example": "When I look back on my childhood summers, I mostly remember cycling."
+      },
+      {
+        "meaning": "ভালো সম্পর্ক থাকা",
+        "b6": "Have a good relationship",
+        "b8": "Get along with",
+        "example": "Luckily, I get along really well with everyone living next door."
+      },
+      {
+        "meaning": "পিছিয়ে দেওয়া বা দেরি করা",
+        "b6": "Delay",
+        "b8": "Put off",
+        "example": "I used to put off difficult assignments until the very last night."
+      },
+      {
+        "meaning": "কোনো কিছুর সাথে মানিয়ে নেওয়া",
+        "b6": "Keep pace with",
+        "b8": "Keep up with",
+        "example": "Older residents sometimes struggle to keep up with rapid app updates."
+      },
+      {
+        "meaning": "নির্ভর করা",
+        "b6": "Depend on",
+        "b8": "Rely on / Count on",
+        "example": "You can always count on close friends when life takes an unexpected turn."
+      },
+      {
+        "meaning": "হতাশ করা",
+        "b6": "Disappoint",
+        "b8": "Let down",
+        "example": "The restaurant's slow service really let the whole evening down."
+      },
+      {
+        "meaning": "শেষ হয়ে যাওয়া",
+        "b6": "Finish completely",
+        "b8": "Run out of",
+        "example": "Halfway through the hike, we realized we'd run out of drinking water."
+      },
+      {
+        "meaning": "মন দিয়ে দেখাশোনা করা",
+        "b6": "Take care of",
+        "b8": "Look after",
+        "example": "Neighbors often look after each other's plants whenever someone travels."
+      }
+    ]
+  },
+  {
+    "id": "svocab-opinion-agree-and-disagree-phrases",
+    "slug": "opinion-agree-and-disagree-phrases",
+    "topic": "Opinion, Agree & Disagree Phrases",
+    "words": [
+      {
+        "meaning": "আমার মনে হয়",
+        "b6": "I think",
+        "b8": "I'm inclined to believe / From my perspective",
+        "example": "I'm inclined to believe that smaller classes lead to deeper curiosity."
+      },
+      {
+        "meaning": "কিছুটা একমত হওয়া",
+        "b6": "I partly agree",
+        "b8": "I agree up to a point / To a certain extent",
+        "example": "I agree up to a point, though technology alone can't replace mentorship."
+      },
+      {
+        "meaning": "পুরোপুরি দ্বিমত পোষণ করা",
+        "b6": "I disagree",
+        "b8": "I'm afraid I don't quite share that view",
+        "example": "I'm afraid I don't quite share that view when it comes to banning homework."
+      },
+      {
+        "meaning": "দুই দিকই দেখা",
+        "b6": "Both sides are right",
+        "b8": "It's a double-edged sword / There are two sides to the coin",
+        "example": "Social media is a double-edged sword for teenage confidence."
+      },
+      {
+        "meaning": "অস্বীকার করা যায় না",
+        "b6": "It is true that",
+        "b8": "There's no denying that",
+        "example": "There's no denying that housing affordability shapes where young adults live."
+      },
+      {
+        "meaning": "সবচেয়ে বড় যুক্তি হলো",
+        "b6": "The biggest reason is",
+        "b8": "The crux of the matter is",
+        "example": "The crux of the matter is whether funding actually reaches rural classrooms."
+      },
+      {
+        "meaning": "আমার ব্যক্তিগত মতামত",
+        "b6": "In my opinion",
+        "b8": "As far as I'm concerned",
+        "example": "As far as I'm concerned, punctuality signals respect for other people's time."
+      },
+      {
+        "meaning": "সাধারণত মানুষ মনে করে",
+        "b6": "Many people think",
+        "b8": "It is widely held that",
+        "example": "It is widely held that early exposure to books strengthens vocabulary."
+      },
+      {
+        "meaning": "এটা নির্ভর করে",
+        "b6": "It depends",
+        "b8": "It hinges largely on",
+        "example": "Whether a museum feels dull or exciting hinges largely on how interactive it is."
+      },
+      {
+        "meaning": "স্পষ্টতই",
+        "b6": "Clearly",
+        "b8": "By all accounts / Without a shadow of a doubt",
+        "example": "Without a shadow of a doubt, green spaces improve neighborhood mental health."
+      },
+      {
+        "meaning": "আমি জোর দিয়ে বলব",
+        "b6": "I strongly say",
+        "b8": "I'd strongly argue that",
+        "example": "I'd strongly argue that practical life skills deserve equal space in schools."
+      },
+      {
+        "meaning": "সব দিক বিবেচনায়",
+        "b6": "Overall",
+        "b8": "On balance",
+        "example": "On balance, the benefits of global remote collaboration outweigh its drawbacks."
+      }
+    ]
+  },
+  {
+    "id": "svocab-describing-people-places-and-objects",
+    "slug": "describing-people-places-and-objects",
+    "topic": "Describing People, Places & Objects",
+    "words": [
+      {
+        "meaning": "খুব মিশুক ও আন্তরিক মানুষ",
+        "b6": "Nice and friendly person",
+        "b8": "Warm-hearted and approachable",
+        "example": "What struck me most was how warm-hearted and approachable she was from day one."
+      },
+      {
+        "meaning": "অত্যন্ত পরিশ্রমী ও নিবেদিত",
+        "b6": "Hard-working person",
+        "b8": "Driven and conscientious",
+        "example": "He's the kind of driven and conscientious colleague everyone relies on."
+      },
+      {
+        "meaning": "প্রাণবন্ত ও কোলাহলপূর্ণ জায়গা",
+        "b6": "Busy and lively place",
+        "b8": "Bustling and vibrant",
+        "example": "The riverside market turns bustling and vibrant every Friday afternoon."
+      },
+      {
+        "meaning": "চোখ জুড়ানো সুন্দর দৃশ্য",
+        "b6": "Very beautiful view",
+        "b8": "Breathtaking scenery / Picturesque",
+        "example": "From the hilltop terrace, you get a breathtaking panoramic view of the valley."
+      },
+      {
+        "meaning": "ছোট কিন্তু আরামদায়ক",
+        "b6": "Small and comfortable",
+        "b8": "Compact yet cozy",
+        "example": "My flat is fairly compact yet cozy, with plenty of afternoon sunlight."
+      },
+      {
+        "meaning": "মজবুত এবং দীর্ঘস্থায়ী বস্তু",
+        "b6": "Strong and lasts long",
+        "b8": "Sturdy and built to last",
+        "example": "The wooden desk my grandfather made is remarkably sturdy and built to last."
+      },
+      {
+        "meaning": "আবেগময় মূল্যবান জিনিস",
+        "b6": "Special thing to me",
+        "b8": "Holds immense sentimental value",
+        "example": "That handwritten watch doesn't cost much, yet it holds immense sentimental value."
+      },
+      {
+        "meaning": "পরিচ্ছন্ন ও আধুনিক",
+        "b6": "Clean and modern",
+        "b8": "Sleek and well-maintained",
+        "example": "The new public library looks sleek and surprisingly well-maintained."
+      },
+      {
+        "meaning": "মনোরম ও শান্তিপূর্ণ",
+        "b6": "Quiet and relaxing",
+        "b8": "Serene and tranquil",
+        "example": "Early mornings by the lake feel serene and tranquil before traffic picks up."
+      },
+      {
+        "meaning": "চতুর ও উপস্থিত বুদ্ধিসম্পন্ন",
+        "b6": "Funny and smart",
+        "b8": "Quick-witted",
+        "example": "My favorite comedian is so quick-witted that even unscripted moments land well."
+      },
+      {
+        "meaning": "বহুদিনের পুরনো ও ঐতিহ্যবাহী",
+        "b6": "Very old building",
+        "b8": "Steeped in history",
+        "example": "The old railway station is a brick landmark steeped in local history."
+      },
+      {
+        "meaning": "সহজে বহনযোগ্য ও কার্যকর",
+        "b6": "Easy to carry and useful",
+        "b8": "Portable and indispensable",
+        "example": "My noise-canceling earbuds are portable and indispensable on noisy commutes."
+      }
+    ]
+  },
+  {
+    "id": "svocab-hypothetical-grammar",
+    "slug": "hypothetical-grammar",
+    "topic": "Hypothetical Grammar",
+    "words": [
+      {
+        "meaning": "আমি যদি ওই জায়গায় থাকতাম...",
+        "b6": "If I am in that place...",
+        "b8": "If I were in that position, I would...",
+        "example": "If I were in that position, I would prioritize hands-on internships over grades."
+      },
+      {
+        "meaning": "ইশ, যদি আগে জানতাম!",
+        "b6": "I want I knew before",
+        "b8": "I wish I had known earlier...",
+        "example": "I wish I had started practicing out loud months before my first exam."
+      },
+      {
+        "meaning": "যদি এমন না হতো তবে...",
+        "b6": "If that didn't happen...",
+        "b8": "Had it not been for...",
+        "example": "Had it not been for my mentor's encouragement, I would have switched majors."
+      },
+      {
+        "meaning": "সবকিছু ঠিকঠাক থাকলে",
+        "b6": "If I have the chance",
+        "b8": "Given the opportunity, I'd...",
+        "example": "Given the opportunity, I'd love to spend a semester studying urban design abroad."
+      },
+      {
+        "meaning": "ধরা যাক যদি...",
+        "b6": "Maybe if...",
+        "b8": "Suppose governments invested heavily in...",
+        "example": "Suppose cities invested heavily in shaded bike lanes; congestion would drop fast."
+      },
+      {
+        "meaning": "না হলে তো...",
+        "b6": "If not...",
+        "b8": "Otherwise, we risk...",
+        "example": "Libraries need modern digital tools; otherwise, they risk losing younger visitors."
+      },
+      {
+        "meaning": "তা ছাড়া ঘটত না",
+        "b6": "Without that...",
+        "b8": "Without it, life would be...",
+        "example": "Without reliable refrigeration, rural clinics would struggle to store vaccines."
+      },
+      {
+        "meaning": "এমনকি যদি হতো তবুও",
+        "b6": "Even if...",
+        "b8": "Even if that were the case...",
+        "example": "Even if e-books became free, many readers would still cherish paper copies."
+      },
+      {
+        "meaning": "সময় পাওয়ার ওপর ভিত্তি করে",
+        "b6": "When I have free time",
+        "b8": "Were I to have more free time...",
+        "example": "Were I to have an extra hour every evening, I'd learn woodworking."
+      },
+      {
+        "meaning": "ভবিষ্যতে যদি সম্ভব হয়",
+        "b6": "If I can in the future",
+        "b8": "Should circumstances permit...",
+        "example": "Should circumstances permit, I plan to revisit those mountains next autumn."
+      },
+      {
+        "meaning": "কল্পনা করতে পারি যে",
+        "b6": "I think maybe",
+        "b8": "It's entirely plausible that...",
+        "example": "It's entirely plausible that driverless shuttles will handle airport routes soon."
+      },
+      {
+        "meaning": "এটা ছাড়া উপায় নেই",
+        "b6": "We must do it",
+        "b8": "Unless action is taken soon...",
+        "example": "Unless cleaner transit options expand soon, rush-hour delays will worsen."
+      }
+    ]
+  },
+  {
+    "id": "svocab-paraphrasing-starters",
+    "slug": "paraphrasing-starters",
+    "topic": "Paraphrasing Starters",
+    "words": [
+      {
+        "meaning": "প্রশ্নের কথার ভিন্ন রূপে উত্তর শুরু",
+        "b6": "Yes, I like it",
+        "b8": "I'm genuinely drawn to...",
+        "example": "I'm genuinely drawn to documentary cinema because it reveals real lives."
+      },
+      {
+        "meaning": "অপছন্দ ভদ্রভাবে বলা",
+        "b6": "No, I don't like it",
+        "b8": "It's not really my cup of tea / I'm not overly fond of...",
+        "example": "Loud shopping malls aren't really my cup of tea on weekends."
+      },
+      {
+        "meaning": "সংখ্যা বা হার বেশি বোঝাতে",
+        "b6": "Many people do this",
+        "b8": "A growing proportion of people...",
+        "example": "A growing proportion of graduates now seek hybrid roles."
+      },
+      {
+        "meaning": "ভবিষ্যতে পরিবর্তন বোঝাতে",
+        "b6": "In the future it will change",
+        "b8": "Looking ahead, there's likely to be a shift toward...",
+        "example": "Looking ahead, there's likely to be a shift toward preventative healthcare."
+      },
+      {
+        "meaning": "অতীতের সাথে তুলনা",
+        "b6": "Before, it was different",
+        "b8": "A generation ago, things looked markedly different...",
+        "example": "A generation ago, families wrote physical letters far more frequently."
+      },
+      {
+        "meaning": "দাম বেশি বোঝাতে",
+        "b6": "It is very expensive",
+        "b8": "It comes with a hefty price tag",
+        "example": "Central apartments often come with a hefty price tag for young buyers."
+      },
+      {
+        "meaning": "অর্থ সাশ্রয় বোঝাতে",
+        "b6": "It saves money",
+        "b8": "It's far more cost-effective",
+        "example": "Sharing regional rail passes turns out to be far more cost-effective."
+      },
+      {
+        "meaning": "জনপ্রিয়তা বোঝাতে",
+        "b6": "It is very popular",
+        "b8": "It enjoys widespread appeal",
+        "example": "Street-food markets enjoy widespread appeal across every age group."
+      },
+      {
+        "meaning": "সমস্যা গুরুতর বোঝাতে",
+        "b6": "It is a big problem",
+        "b8": "It poses a pressing challenge",
+        "example": "Plastic packaging poses a pressing challenge for coastal towns."
+      },
+      {
+        "meaning": "গুরুত্ব বোঝাতে",
+        "b6": "It is very important",
+        "b8": "It carries tremendous weight / It is paramount",
+        "example": "Clear communication carries tremendous weight in medical settings."
+      },
+      {
+        "meaning": "মানুষের আগ্রহ বোঝাতে",
+        "b6": "People want to know",
+        "b8": "There's a growing appetite for...",
+        "example": "There's a growing appetite for locally grown organic produce."
+      },
+      {
+        "meaning": "সহজলভ্যতা বোঝাতে",
+        "b6": "Easy to get",
+        "b8": "Readily accessible",
+        "example": "High-speed tutorials are now readily accessible to anyone with a phone."
+      }
+    ]
+  },
+  {
+    "id": "svocab-linking-ideas",
+    "slug": "linking-ideas",
+    "topic": "Linking Ideas",
+    "words": [
+      {
+        "meaning": "যদিও",
+        "b6": "Although / But",
+        "b8": "Even though / While it's true that",
+        "example": "While it's true that smartphones distract students, they also unlock instant dictionaries."
+      },
+      {
+        "meaning": "ফলে / এর কারণে",
+        "b6": "So",
+        "b8": "As a consequence / Consequently",
+        "example": "Traffic doubled last year; consequently, many commuters switched to trains."
+      },
+      {
+        "meaning": "এর পাশাপাশি",
+        "b6": "And also",
+        "b8": "In addition to that / Equally important",
+        "example": "Equally important is teaching teenagers how to verify online sources."
+      },
+      {
+        "meaning": "এর বিপরীতে",
+        "b6": "On the opposite side",
+        "b8": "By contrast / Conversely",
+        "example": "Conversely, older generations often value face-to-face conversation over texting."
+      },
+      {
+        "meaning": "মূল কারণ হলো",
+        "b6": "Because",
+        "b8": "This stems largely from / Owing to the fact that",
+        "example": "Burnout stems largely from blurred boundaries between office and home."
+      },
+      {
+        "meaning": "এই কারণেই",
+        "b6": "That's why",
+        "b8": "Which explains why",
+        "example": "Parks offer shade and calm, which explains why families gather there at dusk."
+      },
+      {
+        "meaning": "তুলনা করলে",
+        "b6": "Compared to",
+        "b8": "In comparison with",
+        "example": "In comparison with print editions, online articles update within minutes."
+      },
+      {
+        "meaning": "শর্তসাপেক্ষে",
+        "b6": "Only if",
+        "b8": "Provided that / As long as",
+        "example": "Tourism boosts local incomes, provided that heritage sites are protected."
+      },
+      {
+        "meaning": "উভয় ক্ষেত্রেই",
+        "b6": "Both",
+        "b8": "Not only... but also",
+        "example": "Team sports build not only stamina, but also emotional resilience."
+      },
+      {
+        "meaning": "সংক্ষেপে বলতে গেলে",
+        "b6": "In short",
+        "b8": "To put it simply / In a nutshell",
+        "example": "In a nutshell, good architecture shapes how comfortable people feel daily."
+      },
+      {
+        "meaning": "প্রথমত এবং সবচেয়ে জরুরি",
+        "b6": "First of all",
+        "b8": "First and foremost",
+        "example": "First and foremost, reliable lighting makes neighborhood streets feel safer."
+      },
+      {
+        "meaning": "একই সাথে",
+        "b6": "At the same time",
+        "b8": "Simultaneously / In tandem with",
+        "example": "Digital skills should grow in tandem with critical reading habits."
+      }
+    ]
+  },
+  {
+    "id": "svocab-buying-time-phrases",
+    "slug": "buying-time-phrases",
+    "topic": "Buying-Time Phrases",
+    "words": [
+      {
+        "meaning": "দারুণ প্রশ্ন করেছেন, ভাবতে দিন",
+        "b6": "Wait, let me think",
+        "b8": "That's a really thought-provoking question—let me see...",
+        "example": "That's a really thought-provoking question—let me see where to start."
+      },
+      {
+        "meaning": "এটা নিয়ে আগে ওভাবে ভাবিনি",
+        "b6": "I never thought about it",
+        "b8": "Honestly, I haven't given that much thought before, though...",
+        "example": "Honestly, I haven't given that much thought before, though I'd say..."
+      },
+      {
+        "meaning": "একটা মুহূর্ত ভেবে নিই",
+        "b6": "Give me one second",
+        "b8": "Give me just a second to gather my thoughts...",
+        "example": "Give me just a second to gather my thoughts—yes, the first trip was in autumn."
+      },
+      {
+        "meaning": "সহজভাবে গুছিয়ে বলতে গেলে",
+        "b6": "How do I say it",
+        "b8": "How should I put this...",
+        "example": "He's very calm—how should I put this—almost unflappable under pressure."
+      },
+      {
+        "meaning": "মনে পড়ছে একটা উদাহরণ",
+        "b6": "I remember now",
+        "b8": "Off the top of my head, one example comes to mind...",
+        "example": "Off the top of my head, one clear example would be neighborhood recycling drives."
+      },
+      {
+        "meaning": "একটা দিক থেকে দেখলে",
+        "b6": "Let's look at it",
+        "b8": "If I look at it from another angle...",
+        "example": "If I look at it from another angle, strict rules sometimes spark creativity."
+      },
+      {
+        "meaning": "সবচেয়ে সঠিক শব্দ খুঁজতে গিয়ে",
+        "b6": "The word is...",
+        "b8": "What's the word I'm looking for...",
+        "example": "It creates a sense of—what's the word I'm looking for—shared nostalgia."
+      },
+      {
+        "meaning": "তালিকা বা কয়েকটা কারণের শুরুতে",
+        "b6": "There are many things",
+        "b8": "Several things spring to mind straightaway...",
+        "example": "Several things spring to mind straightaway, starting with air quality."
+      },
+      {
+        "meaning": "একটু পরিষ্কার করে বললে",
+        "b6": "I mean...",
+        "b8": "To clarify what I mean...",
+        "example": "To clarify what I mean, I'm all for automation when it handles repetitive tasks."
+      },
+      {
+        "meaning": "দুটোর মধ্যে বেছে নিতে হলে",
+        "b6": "Hard to choose",
+        "b8": "That's a tough call, to be honest...",
+        "example": "That's a tough call, to be honest, because both mountains and beaches appeal to me."
+      },
+      {
+        "meaning": "আগে কখনো ভেবে দেখিনি তবে",
+        "b6": "I don't know really",
+        "b8": "I suppose if I had to hazard a guess...",
+        "example": "I suppose if I had to hazard a guess, print magazines will become niche collectibles."
+      },
+      {
+        "meaning": "অতীত স্মৃতি হাতড়ে পাওয়া",
+        "b6": "Let me remember",
+        "b8": "Now that I think back on it...",
+        "example": "Now that I think back on it, my favorite childhood toy was a simple wooden kite."
+      }
+    ]
+  }
+]

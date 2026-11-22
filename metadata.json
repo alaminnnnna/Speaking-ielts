@@ -1,0 +1,6 @@
+{
+  "name": "Alaminnna · IELTS Speaking Studio",
+  "description": "Practice all 1,108 real IELTS Speaking questions alongside 400 Band 6 to Band 8 vocabulary upgrades with Bengali meanings, built by Alaminnna.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
