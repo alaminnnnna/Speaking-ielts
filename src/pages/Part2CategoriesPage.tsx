@@ -1,17 +1,19 @@
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Search } from 'lucide-react';
 import { part2Categories } from '../data';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { buildBreadcrumbListJsonLd, getSiteUrl } from '../lib/seo';
 import { useProgress } from '../store/useProgress';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { TopicBrowser, type TopicBrowserItem } from '../components/speaking/TopicBrowser';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function Part2CategoriesPage() {
-  usePageTitle('Part 2 Cue Cards');
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const practised = useProgress((s) => s.practised);
+  const siteUrl = getSiteUrl();
 
   const categoryItems: TopicBrowserItem[] = useMemo(() => {
     const set = new Set(practised);
@@ -29,7 +31,7 @@ export function Part2CategoriesPage() {
   }, [practised]);
 
   const matchingCards = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) return [];
     return part2Categories.flatMap((cat) =>
       cat.cards
@@ -41,10 +43,22 @@ export function Part2CategoriesPage() {
         )
         .map((c) => ({ category: cat, card: c })),
     );
-  }, [query]);
+  }, [deferredQuery]);
 
   return (
     <PageTransition>
+      <SeoHead
+        title="Part 2 Cue Cards"
+        description={`Browse 141 IELTS Speaking Part 2 Cue Cards across ${part2Categories.length} categories with official 1-min prep + 2-min speak timers and Band 8 models.`}
+        path="/speaking/part-2"
+        jsonLd={[
+          buildBreadcrumbListJsonLd(siteUrl, [
+            { name: 'Home', path: '/' },
+            { name: 'Speaking', path: '/speaking' },
+            { name: 'Part 2 Cue Cards', path: '/speaking/part-2' },
+          ]),
+        ]}
+      />
       <Breadcrumbs
         items={[
           { label: 'Speaking', to: '/speaking' },

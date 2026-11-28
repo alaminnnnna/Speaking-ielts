@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Search } from 'lucide-react';
 import { Tabs } from '../ui/Tabs';
@@ -36,17 +36,18 @@ export function TopicBrowserDesktop({
   showFilters = true,
 }: TopicBrowserProps) {
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [filter, setFilter] = useState<FilterMode>('all');
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     return items.filter((item) => {
       if (filter === 'ready' && item.readyCount === 0) return false;
       if (filter === 'practised' && item.doneCount === 0) return false;
       if (!q) return true;
       return item.title.toLowerCase().includes(q) || item.searchText.toLowerCase().includes(q);
     });
-  }, [items, query, filter]);
+  }, [items, deferredQuery, filter]);
 
   return (
     <div className="space-y-6">
@@ -102,7 +103,7 @@ export function TopicBrowserDesktop({
               key={item.id}
               to={item.to}
               data-flip-source="topic-title"
-              className="group flex flex-col justify-between rounded-3xl bg-white p-5 inner-highlight card-shadow transition-transform hover:-translate-y-0.5"
+              className="perf-list-item perf-card group flex flex-col justify-between rounded-3xl bg-white p-5 inner-highlight card-shadow transition-transform hover:-translate-y-0.5"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">

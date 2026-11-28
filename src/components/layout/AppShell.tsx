@@ -1,18 +1,24 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { useViewport } from '../../hooks/useViewport';
 import { useHotkeys } from '../../hooks/useHotkeys';
 import { useGlobalHapticsDelegation } from '../../hooks/useHaptics';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { usePerfTier } from '../../hooks/usePerfTier';
 import { useUI, type TransitionKind } from '../../store/useUI';
 import { syncProgressFromIndexedDB } from '../../store/useProgress';
+import { getActivePerfTier, initPerfEngine } from '../../lib/perf';
 import {
   EASE,
   DURATION,
   captureFlipTarget,
   destroyLenis,
+  getPerfScaledDuration,
   gsap,
   initLenis,
+  isCoarsePointerDevice,
   isMotionReduced,
 } from '../../lib/motion';
 import {
@@ -32,6 +38,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const reduced = useReducedMotion();
+  const perfTier = usePerfTier();
 
   const setCommandOpen = useUI((s) => s.setCommandOpen);
   const commandOpen = useUI((s) => s.commandOpen);
@@ -45,14 +52,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   useGlobalHapticsDelegation();
 
-  // Recover/sync IndexedDB KV state on mount
+  // Initialize hardware/FPS perf engine & recover IndexedDB progress
   useEffect(() => {
+    const cleanupPerf = initPerfEngine();
     void syncProgressFromIndexedDB();
+    return cleanupPerf;
   }, []);
 
   // Initialize / teardown Lenis smooth scrolling synced to GSAP ticker
   useEffect(() => {
-    if (reduced) {
+    if (reduced || perfTier === 'lite' || (perfTier === 'balanced' && isCoarsePointerDevice())) {
       destroyLenis();
       return;
     }
@@ -60,7 +69,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => {
       destroyLenis();
     };
-  }, [reduced]);
+  }, [reduced, perfTier]);
 
   // Register global ink curtain + sibling exit transition runner
   useEffect(() => {
@@ -70,8 +79,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         new Promise<void>((resolve) => {
           const stage = document.querySelector<HTMLElement>('[data-page-stage="true"]');
           const curtain = curtainRef.current;
+          const tier = getActivePerfTier();
 
-          if (isMotionReduced()) {
+          if (isMotionReduced() || tier === 'lite') {
             resolve();
             return;
           }
@@ -87,8 +97,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               opacity: 0,
               x: exitX,
               y: exitY,
-              duration: kind === 'sibling' ? 0.22 : 0.24,
+              duration: getPerfScaledDuration(kind === 'sibling' ? 0.22 : 0.24, tier),
               ease: EASE.ui,
+              force3D: true,
               onComplete: resolve,
             });
             return;
@@ -97,12 +108,17 @@ export function AppShell({ children }: { children: ReactNode }) {
           // Ink (#101828) curtain wipe with hairline yellow edge
           const tl = gsap.timeline({ onComplete: resolve });
           if (stage) {
-            tl.to(stage, {
-              opacity: 0.15,
-              y: -24,
-              duration: 0.35,
-              ease: EASE.ui,
-            }, 0);
+            tl.to(
+              stage,
+              {
+                opacity: 0.15,
+                y: -24,
+                duration: getPerfScaledDuration(0.35, tier),
+                ease: EASE.ui,
+                force3D: true,
+              },
+              0,
+            );
           }
           if (curtain) {
             tl.fromTo(
@@ -110,8 +126,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               { scaleY: 0, opacity: 1, transformOrigin: 'bottom center', pointerEvents: 'auto' },
               {
                 scaleY: 1,
-                duration: DURATION.pageCurtain * 0.65,
+                duration: getPerfScaledDuration(DURATION.pageCurtain * 0.65, tier),
                 ease: EASE.transition,
+                force3D: true,
               },
               0.08,
             );
@@ -123,12 +140,12 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   // Wipe curtain open after new route renders
   useEffect(() => {
-    if (transitionKind === 'curtain') {
+    if (transitionKind === 'curtain' && perfTier !== 'lite') {
       animateCurtainRevealOut(curtainRef.current);
     } else if (curtainRef.current) {
       gsap.set(curtainRef.current, { scaleY: 0, opacity: 0, pointerEvents: 'none' });
     }
-  }, [pathname, transitionKind]);
+  }, [pathname, transitionKind, perfTier]);
 
   // Intercept internal Link clicks so curtain/quick/Flip transitions run cleanly
   useEffect(() => {
@@ -188,7 +205,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <>
-      {/* Subtle 3% static SVG film-grain overlay */}
+      {/* Subtle 3% static SVG film-grain overlay (hidden automatically outside full tier via CSS) */}
       <div
         aria-hidden="true"
         className="film-grain pointer-events-none fixed inset-0 z-[65] opacity-[0.03]"
@@ -215,6 +232,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       ) : (
         <MobileShell>{contentWithBanner}</MobileShell>
       )}
+
+      <Analytics />
+      <SpeedInsights />
     </>
   );
 }

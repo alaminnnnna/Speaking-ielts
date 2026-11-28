@@ -1,17 +1,22 @@
 import { Link } from 'react-router-dom';
 import { BookOpen, CheckCircle2, Home, Mic, WifiOff } from 'lucide-react';
-import { usePageTitle } from '../hooks/usePageTitle';
 import { useProgress } from '../store/useProgress';
 import { PageTransition } from '../components/layout/PageTransition';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function OfflinePage() {
-  usePageTitle('Offline Mode');
   const practisedCount = useProgress((s) => s.practised.length);
   const vocabLearnedCount = useProgress((s) => s.vocabLearned.length);
   const favouritesCount = useProgress((s) => s.favourites.length);
 
   return (
     <PageTransition>
+      <SeoHead
+        title="Offline Mode"
+        description="You are offline. Saved IELTS prompts, models, flashcards, and progress stay available on your device."
+        path="/offline"
+        noindex
+      />
       <div className="mx-auto max-w-xl rounded-3xl border border-[#E5E7EB] bg-white p-7 text-center inner-highlight card-shadow sm:p-10">
         <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#101828] text-[#FFD400]">
           <WifiOff className="h-6 w-6" />

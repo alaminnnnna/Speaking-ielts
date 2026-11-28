@@ -1,10 +1,12 @@
 import { useRef, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useUI } from '../../store/useUI';
+import { getActivePerfTier } from '../../lib/perf';
 import {
   EASE,
   DURATION,
   consumeFlipTransition,
+  getPerfScaledDuration,
   gsap,
   isMotionReduced,
   ScrollTrigger,
@@ -29,28 +31,30 @@ export function PageTransition({
     () => {
       const el = mainRef.current;
       if (!el) return;
+      const tier = getActivePerfTier();
 
       if (flipTargetSelector && consumeFlipTransition(flipTargetSelector)) {
         ScrollTrigger.refresh();
         return;
       }
 
-      if (isMotionReduced()) {
-        gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2, clearProps: 'opacity' });
+      if (isMotionReduced() || tier === 'lite') {
+        gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.14, clearProps: 'opacity' });
         return;
       }
 
       if (directional || transitionKind === 'sibling') {
-        const offsetX = navDirection > 0 ? 34 : -34;
+        const offsetX = navDirection > 0 ? 32 : -32;
         gsap.fromTo(
           el,
           { opacity: 0, x: offsetX },
           {
             opacity: 1,
             x: 0,
-            duration: DURATION.sibling,
+            duration: getPerfScaledDuration(DURATION.sibling, tier),
             ease: EASE.royal,
-            clearProps: 'transform,opacity',
+            force3D: true,
+            clearProps: 'transform,opacity,willChange',
           },
         );
       } else if (transitionKind === 'quick') {
@@ -60,9 +64,10 @@ export function PageTransition({
           {
             opacity: 1,
             y: 0,
-            duration: 0.42,
+            duration: getPerfScaledDuration(0.42, tier),
             ease: EASE.royal,
-            clearProps: 'transform,opacity',
+            force3D: true,
+            clearProps: 'transform,opacity,willChange',
           },
         );
       } else {
@@ -72,9 +77,10 @@ export function PageTransition({
           {
             opacity: 1,
             y: 0,
-            duration: 0.72,
+            duration: getPerfScaledDuration(0.72, tier),
             ease: EASE.royal,
-            clearProps: 'transform,opacity',
+            force3D: true,
+            clearProps: 'transform,opacity,willChange',
           },
         );
       }

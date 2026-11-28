@@ -1,14 +1,15 @@
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Play } from 'lucide-react';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { buildBreadcrumbListJsonLd, getSiteUrl } from '../lib/seo';
 import { useProgress } from '../store/useProgress';
 import { formatTimer } from '../lib/utils';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function MockTestPage() {
-  usePageTitle('14-Minute Mock Exam');
   const navigate = useNavigate();
+  const siteUrl = getSiteUrl();
   const createMockSession = useProgress((s) => s.createMockSession);
   const mockHistory = useProgress((s) => s.mockHistory);
 
@@ -19,6 +20,18 @@ export function MockTestPage() {
 
   return (
     <PageTransition>
+      <SeoHead
+        title="14-Minute Mock Exam"
+        description="Simulate a complete 11-14 minute IELTS Speaking exam across Part 1, Part 2 cue card, and Part 3 discussion with Band 8+ review."
+        path="/speaking/mock-test"
+        jsonLd={[
+          buildBreadcrumbListJsonLd(siteUrl, [
+            { name: 'Home', path: '/' },
+            { name: 'Speaking', path: '/speaking' },
+            { name: 'Mock Test', path: '/speaking/mock-test' },
+          ]),
+        ]}
+      />
       <Breadcrumbs
         items={[
           { label: 'Speaking', to: '/speaking' },

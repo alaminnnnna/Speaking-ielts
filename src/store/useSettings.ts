@@ -2,6 +2,9 @@ import { create } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 import type { HapticStrength } from '../lib/haptics';
 
+export type PerfTier = 'full' | 'balanced' | 'lite';
+export type PerfMode = 'auto' | PerfTier;
+
 const SETTINGS_KEY = 'alaminnna-ielts-settings-v1';
 
 const safeStorage: StateStorage = {
@@ -36,6 +39,8 @@ export interface SettingsStoreState {
   hapticsStrength: HapticStrength;
   soundTicksEnabled: boolean;
   reduceMotionOverride: 'system' | 'reduce';
+  perfMode: PerfMode;
+  autoPerfTier: PerfTier | null;
   installPromptDismissed: boolean;
   offlineReadyAt: number | null;
 
@@ -43,6 +48,8 @@ export interface SettingsStoreState {
   setHapticsStrength: (strength: HapticStrength) => void;
   setSoundTicksEnabled: (enabled: boolean) => void;
   setReduceMotionOverride: (mode: 'system' | 'reduce') => void;
+  setPerfMode: (mode: PerfMode) => void;
+  setAutoPerfTier: (tier: PerfTier) => void;
   dismissInstallPrompt: () => void;
   setOfflineReadyAt: (timestamp: number | null) => void;
 }
@@ -54,6 +61,8 @@ export const useSettings = create<SettingsStoreState>()(
       hapticsStrength: 'light',
       soundTicksEnabled: false,
       reduceMotionOverride: 'system',
+      perfMode: 'auto',
+      autoPerfTier: null,
       installPromptDismissed: false,
       offlineReadyAt: null,
 
@@ -61,6 +70,8 @@ export const useSettings = create<SettingsStoreState>()(
       setHapticsStrength: (hapticsStrength) => set({ hapticsStrength }),
       setSoundTicksEnabled: (soundTicksEnabled) => set({ soundTicksEnabled }),
       setReduceMotionOverride: (reduceMotionOverride) => set({ reduceMotionOverride }),
+      setPerfMode: (perfMode) => set({ perfMode }),
+      setAutoPerfTier: (autoPerfTier) => set({ autoPerfTier }),
       dismissInstallPrompt: () => set({ installPromptDismissed: true }),
       setOfflineReadyAt: (offlineReadyAt) => set({ offlineReadyAt }),
     }),

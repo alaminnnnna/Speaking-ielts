@@ -96,10 +96,44 @@ body {
   box-shadow: 0 18px 40px rgba(16, 24, 40, 0.1);
 }
 
-/* Static 3% SVG film grain overlay (zero runtime overhead) */
+/* Static 3% SVG film grain overlay (only active on full perf tier) */
 .film-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
+}
+
+/* Glass surfaces only apply expensive backdrop-filter on Full perf tier */
+.nav-glass {
+  background-color: #FFFFFF;
+}
+
+html[data-perf="full"] .nav-glass {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Hide film grain when not Full tier */
+html[data-perf="balanced"] .film-grain,
+html[data-perf="lite"] .film-grain {
+  display: none;
+}
+
+/* Lite tier removes blurred shadows in favor of crisp 1px borders */
+html[data-perf="lite"] .card-shadow,
+html[data-perf="lite"] .inner-highlight {
+  box-shadow: none;
+  border: 1px solid #E5E7EB;
+}
+
+/* Content-visibility & layout/paint containment for long lists and cards */
+.perf-list-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+}
+
+.perf-card {
+  contain: layout paint;
 }
 
 /* Hide scrollbars cleanly for horizontal pill nav */
@@ -143,18 +177,20 @@ body {
   padding: 0 0.12em;
 }
 
-/* 120ms haptic fallback ring pulse */
+/* 120ms haptic feedback pulse using GPU-only transform + opacity */
 @keyframes haptic-ripple {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 212, 0, 0.65);
+    transform: scale(0.97);
+    opacity: 1;
   }
   100% {
-    box-shadow: 0 0 0 8px rgba(255, 212, 0, 0);
+    transform: scale(1.03);
+    opacity: 0.85;
   }
 }
 
 .haptic-ring-pulse {
-  animation: haptic-ripple 120ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: haptic-ripple 120ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Recording pulse indicator */
@@ -171,6 +207,12 @@ body {
 
 .animate-pulse-rec {
   animation: pulse-rec 1.2s ease-in-out infinite;
+}
+
+/* Pause decorative CSS animations while mic is recording */
+body.recording-active .film-grain,
+body.recording-active .ambient-motion {
+  animation-play-state: paused !important;
 }
 
 /* Respect prefers-reduced-motion */

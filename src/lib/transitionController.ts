@@ -1,6 +1,7 @@
 import type { NavigateFunction } from 'react-router-dom';
 import gsap from 'gsap';
-import { EASE, DURATION, isMotionReduced } from './motion';
+import { EASE, DURATION, getPerfScaledDuration, isMotionReduced } from './motion';
+import { getActivePerfTier } from './perf';
 import type { TransitionKind } from '../store/useUI';
 
 interface TransitionHandlers {
@@ -28,7 +29,7 @@ export function navigateWithTransition(
   const kind = options?.kind ?? 'curtain';
   const direction = options?.direction ?? 1;
 
-  if (!activeHandlers || isMotionReduced()) {
+  if (!activeHandlers || isMotionReduced() || getActivePerfTier() === 'lite') {
     navigate(to);
     return;
   }
@@ -61,7 +62,8 @@ export function navigateWithTransition(
 }
 
 export function animateCurtainRevealOut(curtainEl: HTMLElement | null): void {
-  if (!curtainEl || isMotionReduced()) {
+  const tier = getActivePerfTier();
+  if (!curtainEl || isMotionReduced() || tier === 'lite') {
     if (curtainEl) {
       gsap.set(curtainEl, { scaleY: 0, pointerEvents: 'none', opacity: 0 });
     }
@@ -72,11 +74,12 @@ export function animateCurtainRevealOut(curtainEl: HTMLElement | null): void {
     { scaleY: 1, opacity: 1, transformOrigin: 'top center' },
     {
       scaleY: 0,
-      duration: DURATION.pageCurtain,
+      duration: getPerfScaledDuration(DURATION.pageCurtain, tier),
       ease: EASE.transition,
+      force3D: true,
       pointerEvents: 'none',
       onComplete: () => {
-        gsap.set(curtainEl, { opacity: 0 });
+        gsap.set(curtainEl, { opacity: 0, clearProps: 'willChange' });
       },
     },
   );

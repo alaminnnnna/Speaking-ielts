@@ -9,7 +9,7 @@ export function OnlinePill({ className }: { className?: string }) {
       role="status"
       aria-live="polite"
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-all duration-300',
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors duration-300',
         isOnline
           ? 'border-[#E5E7EB] bg-[#FAFAFA] text-[#6B7280]'
           : 'border-[#101828]/15 bg-[#101828] text-white',

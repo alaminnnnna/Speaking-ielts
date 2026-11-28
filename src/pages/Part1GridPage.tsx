@@ -1,14 +1,15 @@
 import { useMemo } from 'react';
 import { part1Topics } from '../data';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { buildBreadcrumbListJsonLd, getSiteUrl } from '../lib/seo';
 import { useProgress } from '../store/useProgress';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { TopicBrowser, type TopicBrowserItem } from '../components/speaking/TopicBrowser';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function Part1GridPage() {
-  usePageTitle('Part 1 Topics');
   const practised = useProgress((s) => s.practised);
+  const siteUrl = getSiteUrl();
 
   const items: TopicBrowserItem[] = useMemo(() => {
     const practisedSet = new Set(practised);
@@ -27,6 +28,18 @@ export function Part1GridPage() {
 
   return (
     <PageTransition>
+      <SeoHead
+        title="Part 1 Topics"
+        description={`Browse ${part1Topics.length} authentic IELTS Speaking Part 1 topics and 382 interview questions with Band 8+ models, recording, and Bengali vocabulary hints.`}
+        path="/speaking/part-1"
+        jsonLd={[
+          buildBreadcrumbListJsonLd(siteUrl, [
+            { name: 'Home', path: '/' },
+            { name: 'Speaking', path: '/speaking' },
+            { name: 'Part 1', path: '/speaking/part-1' },
+          ]),
+        ]}
+      />
       <Breadcrumbs
         items={[
           { label: 'Speaking', to: '/speaking' },

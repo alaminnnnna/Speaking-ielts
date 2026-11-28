@@ -1,16 +1,17 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
-import { usePageTitle } from '../hooks/usePageTitle';
 import { part1Topics, part2Categories, part3Topics } from '../data';
 import { getCoverageStats } from '../lib/selectors';
+import { buildSpeakingHubSeo } from '../lib/seo';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { Tabs } from '../components/ui/Tabs';
+import { SeoHead } from '../components/seo/SeoHead';
 
 type HubTab = 'part-1' | 'part-2' | 'part-3' | 'mock-test';
 
 export function SpeakingHubPage() {
-  usePageTitle('Speaking Studio');
+  const seo = buildSpeakingHubSeo();
   const [params, setParams] = useSearchParams();
   const rawTab = params.get('tab');
   const tab: HubTab =
@@ -24,6 +25,7 @@ export function SpeakingHubPage() {
 
   return (
     <PageTransition>
+      <SeoHead {...seo} />
       <Breadcrumbs items={[{ label: 'Speaking' }]} />
 
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

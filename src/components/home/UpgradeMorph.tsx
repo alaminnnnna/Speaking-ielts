@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { EASE, gsap, isMotionReduced, sweepHighlight, useGSAP } from '../../lib/motion';
+import { EASE, getPerfScaledDuration, gsap, isMotionReduced, sweepHighlight, useGSAP } from '../../lib/motion';
+import { usePerfTier } from '../../hooks/usePerfTier';
 
 const MORPH_PAIRS = [
   { bn: 'পরিবেশ দূষণ', b6: 'Pollution', b8: 'Environmental degradation' },
@@ -11,34 +12,40 @@ const MORPH_PAIRS = [
 
 export function UpgradeMorph() {
   const [index, setIndex] = useState(0);
+  const perfTier = usePerfTier();
+  const isLite = perfTier === 'lite';
   const cardRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const sweepRef = useRef<HTMLSpanElement>(null);
   const wordRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    if (isLite || isMotionReduced()) return;
     const id = window.setInterval(() => {
-      if (isMotionReduced()) return;
+      if (document.hidden || isMotionReduced()) return;
       setIndex((prev) => (prev + 1) % MORPH_PAIRS.length);
     }, 3600);
     return () => window.clearInterval(id);
-  }, []);
+  }, [isLite]);
 
   useGSAP(
     () => {
-      if (!bodyRef.current) return;
-      if (isMotionReduced()) {
-        gsap.fromTo(bodyRef.current, { opacity: 0 }, { opacity: 1, duration: 0.2 });
-        return;
-      }
+      if (!bodyRef.current || isLite || isMotionReduced()) return;
       gsap.fromTo(
         bodyRef.current,
         { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.55, ease: EASE.royal, clearProps: 'transform' },
+        {
+          opacity: 1,
+          y: 0,
+          duration: getPerfScaledDuration(0.55),
+          ease: EASE.royal,
+          force3D: true,
+          clearProps: 'transform,opacity,willChange',
+        },
       );
       sweepHighlight(sweepRef.current, wordRef.current);
     },
-    { scope: cardRef, dependencies: [index] },
+    { scope: cardRef, dependencies: [index, isLite] },
   );
 
   const current = MORPH_PAIRS[index];
@@ -46,7 +53,7 @@ export function UpgradeMorph() {
   return (
     <div
       ref={cardRef}
-      className="rounded-3xl border border-[#E5E7EB] bg-white p-6 inner-highlight card-shadow"
+      className="perf-card rounded-3xl border border-[#E5E7EB] bg-white p-6 inner-highlight card-shadow"
     >
       <div className="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#6B7280]">
         <span>Live Lexical Upgrade</span>
@@ -85,8 +92,10 @@ export function UpgradeMorph() {
             data-haptic="select"
             aria-label={`Show example ${i + 1}`}
             onClick={() => setIndex(i)}
-            className={`h-1.5 rounded-full transition-all ${
-              i === index ? 'w-6 bg-[#101828]' : 'w-2 bg-[#E5E7EB] hover:bg-[#6B7280]'
+            className={`h-1.5 w-6 origin-left rounded-full transition-transform duration-200 ${
+              i === index
+                ? 'scale-x-100 bg-[#101828]'
+                : 'scale-x-[0.35] bg-[#E5E7EB] hover:bg-[#6B7280]'
             }`}
           />
         ))}

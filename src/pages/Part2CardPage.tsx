@@ -7,9 +7,10 @@ import {
   getQuestionPromptModel,
   getRelatedPart3Questions,
 } from '../lib/selectors';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { buildPart2CardSeo } from '../lib/seo';
 import { PageTransition } from '../components/layout/PageTransition';
 import { QuestionScreen } from '../components/speaking/QuestionScreen';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function LegacyCueCardRedirect() {
   const { id = '' } = useParams();
@@ -37,13 +38,15 @@ export function Part2CardPage() {
     itemId: decodedId,
   });
 
-  usePageTitle(
-    match ? `${match.card.title} · Part 2` : 'Cue Card Not Found',
-  );
-
   if (!match || !prompt || !navContext) {
     return (
       <PageTransition>
+        <SeoHead
+          title="Cue Card Not Found"
+          description="The requested IELTS Speaking Part 2 Cue Card could not be found."
+          path={`/speaking/part-2/${catSlug}`}
+          noindex
+        />
         <div className="rounded-3xl bg-white p-8 text-center card-shadow">
           <h1 className="text-2xl font-extrabold text-[#101828]">Cue Card Not Found</h1>
           <Link
@@ -58,9 +61,11 @@ export function Part2CardPage() {
   }
 
   const relatedPart3 = getRelatedPart3Questions(match.card);
+  const seo = buildPart2CardSeo(match.category.category, match.category.slug, match.card);
 
   return (
     <PageTransition key={prompt.id} directional>
+      <SeoHead {...seo} />
       <div className="space-y-8">
         <QuestionScreen prompt={prompt} navContext={navContext} />
 

@@ -80,7 +80,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
       <div
         ref={backdropRef}
         onClick={onClose}
-        className="fixed inset-0 bg-[#101828]/45 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-[#101828]/50"
       />
 
       <div

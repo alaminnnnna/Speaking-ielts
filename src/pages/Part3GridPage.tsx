@@ -1,14 +1,15 @@
 import { useMemo } from 'react';
 import { part3Topics } from '../data';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { buildBreadcrumbListJsonLd, getSiteUrl } from '../lib/seo';
 import { useProgress } from '../store/useProgress';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { TopicBrowser, type TopicBrowserItem } from '../components/speaking/TopicBrowser';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function Part3GridPage() {
-  usePageTitle('Part 3 Discussion Topics');
   const practised = useProgress((s) => s.practised);
+  const siteUrl = getSiteUrl();
 
   const items: TopicBrowserItem[] = useMemo(() => {
     const practisedSet = new Set(practised);
@@ -27,6 +28,18 @@ export function Part3GridPage() {
 
   return (
     <PageTransition>
+      <SeoHead
+        title="Part 3 Discussion"
+        description={`Browse ${part3Topics.length} IELTS Speaking Part 3 topics and 585 abstract discussion questions built on crisp PEEL structure and Band 8+ answers.`}
+        path="/speaking/part-3"
+        jsonLd={[
+          buildBreadcrumbListJsonLd(siteUrl, [
+            { name: 'Home', path: '/' },
+            { name: 'Speaking', path: '/speaking' },
+            { name: 'Part 3 Discussion', path: '/speaking/part-3' },
+          ]),
+        ]}
+      />
       <Breadcrumbs
         items={[
           { label: 'Speaking', to: '/speaking' },

@@ -35,6 +35,9 @@ export function Footer() {
             <Link to="/guide" className="hover:text-[#101828]">
               Band 8 Guide
             </Link>
+            <Link to="/about" className="hover:text-[#101828]">
+              About
+            </Link>
           </div>
         </div>
       </div>

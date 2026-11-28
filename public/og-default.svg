@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F7F7F7"/>
+  <rect x="48" y="48" width="1104" height="534" rx="36" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="96" y="96" width="104" height="10" rx="5" fill="#FFD400"/>
+  <text x="96" y="148" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="800" fill="#6B7280" letter-spacing="2">SPEAKING PRACTICE STUDIO</text>
+  <text x="96" y="255" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="56" font-weight="800" fill="#101828">Alaminnna · IELTS Studio</text>
+  <text x="96" y="330" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="28" font-weight="600" fill="#6B7280">1,108 Speaking Prompts · 400 Band 6 → 8 Upgrades</text>
+  <rect x="96" y="468" width="380" height="58" rx="29" fill="#FFD400"/>
+  <text x="128" y="505" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="24" font-weight="800" fill="#101828">Alaminnna · IELTS Studio</text>
+  <text x="1100" y="505" text-anchor="end" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700" fill="#6B7280">Dhaka · Band 6 → Band 8+</text>
+</svg>

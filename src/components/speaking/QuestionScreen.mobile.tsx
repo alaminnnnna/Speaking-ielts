@@ -47,6 +47,8 @@ export function QuestionScreenMobile({ prompt, navContext }: QuestionScreenVaria
   const tabBtnRefs = useRef<Map<PracticeStep, HTMLButtonElement>>(new Map());
   const firstStepMountRef = useRef(true);
 
+  const BASE_STEP_PILL = 100;
+
   useLayoutEffect(() => {
     const list = tablistRef.current;
     const pill = pillRef.current;
@@ -57,20 +59,23 @@ export function QuestionScreenMobile({ prompt, navContext }: QuestionScreenVaria
     const bRect = activeBtn.getBoundingClientRect();
     const x = bRect.left - lRect.left;
     const y = bRect.top - lRect.top;
+    const scaleX = bRect.width / BASE_STEP_PILL;
+    const scaleY = bRect.height / BASE_STEP_PILL;
 
     if (firstStepMountRef.current || isMotionReduced()) {
       firstStepMountRef.current = false;
-      gsap.set(pill, { x, y, width: bRect.width, height: bRect.height, opacity: 1 });
+      gsap.set(pill, { x, y, scaleX, scaleY, opacity: 1 });
       return;
     }
 
     gsap.to(pill, {
       x,
       y,
-      width: bRect.width,
-      height: bRect.height,
-      duration: 0.5,
+      scaleX,
+      scaleY,
+      duration: 0.45,
       ease: EASE.royal,
+      force3D: true,
       overwrite: 'auto',
     });
   }, [session.step]);
@@ -111,6 +116,7 @@ export function QuestionScreenMobile({ prompt, navContext }: QuestionScreenVaria
           <span
             ref={pillRef}
             aria-hidden="true"
+            style={{ width: 100, height: 100, transformOrigin: 'top left' }}
             className="pointer-events-none absolute left-0 top-0 rounded-full bg-[#FFD400]"
           />
 
@@ -308,7 +314,7 @@ export function QuestionScreenMobile({ prompt, navContext }: QuestionScreenVaria
 
       {/* Thumb-Zone Bottom Practice Dock */}
       {!session.showCelebration && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E7EB] bg-white/95 px-3 pt-2.5 backdrop-blur-md pb-safe">
+        <div className="nav-glass fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E7EB] px-3 pt-2.5 pb-safe">
           <div className="mx-auto flex max-w-md items-center justify-between gap-2">
             <button
               type="button"

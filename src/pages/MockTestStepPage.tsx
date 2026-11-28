@@ -12,7 +12,6 @@ import {
 import { MOCK_STEP_ORDER, getMockStepDetails } from '../lib/selectors';
 import type { MockSessionStepId } from '../lib/types';
 import { cn, formatTimer } from '../lib/utils';
-import { usePageTitle } from '../hooks/usePageTitle';
 import { useTTS } from '../hooks/useTTS';
 import { useRecorder } from '../hooks/useRecorder';
 import { useTimer } from '../hooks/useTimer';
@@ -21,6 +20,7 @@ import { useProgress } from '../store/useProgress';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { WaveformBar } from '../components/ui/WaveformBar';
+import { SeoHead } from '../components/seo/SeoHead';
 
 function parseNumericSeed(sessionId: string): number {
   const digits = sessionId.replace(/\D/g, '');
@@ -52,8 +52,6 @@ export function MockTestStepPage() {
   const [savedLog, setSavedLog] = useState(Boolean(existingSession?.completedAt));
   const prepTimer = useTimer(60);
   const speakTimer = useTimer(120);
-
-  usePageTitle(`Mock Exam · ${validStep.toUpperCase()}`);
 
   // Ensure session record exists if direct-linked
   useEffect(() => {
@@ -159,6 +157,12 @@ export function MockTestStepPage() {
     const finalElapsed = existingSession?.elapsedSec ?? 0;
     return (
       <PageTransition key="summary" directional>
+        <SeoHead
+          title={`Mock Summary · ${validStep.toUpperCase()}`}
+          description="Review your IELTS Speaking mock exam transcript and Band 8+ model answers."
+          path={`/speaking/mock-test/${sessionId}/summary`}
+          noindex
+        />
         <Breadcrumbs
           items={[
             { label: 'Speaking', to: '/speaking' },
@@ -260,6 +264,12 @@ export function MockTestStepPage() {
 
   return (
     <PageTransition key={validStep} directional>
+      <SeoHead
+        title={`Mock Exam · ${validStep.toUpperCase()}`}
+        description="Live IELTS Speaking mock test session step."
+        path={`/speaking/mock-test/${sessionId}/${validStep}`}
+        noindex
+      />
       <div className="mx-auto max-w-2xl space-y-5">
         <div className="space-y-2.5">
           <div className="flex items-center justify-between text-xs font-extrabold text-[#6B7280]">

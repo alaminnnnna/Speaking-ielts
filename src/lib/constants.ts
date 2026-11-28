@@ -18,8 +18,22 @@ export const CREATOR = {
     instagram: 'https://www.instagram.com/alaminnna/',
     devto: 'https://dev.to/alaminnna',
     hashnode: 'https://hashnode.com/@alaminnna',
+    npm: 'https://www.npmjs.com/~alaminnna',
     lexis: 'https://github.com/alaminnna/lexis-ielts-spelling',
+    deutschflow: 'https://deutschflow-alaminnna.vercel.app/',
+    issues: '',
   },
+  stack: [
+    'TypeScript',
+    'React',
+    'Next.js',
+    'Tailwind CSS',
+    'Node.js',
+    'Python',
+    'Supabase',
+    'OpenAI / Gemini APIs',
+    'Vercel',
+  ],
 } as const;
 
 export const BAND_CRITERIA = [

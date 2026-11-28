@@ -2,24 +2,24 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Play } from 'lucide-react';
 import { getPart2CategoryBySlug, getTopicCompletion } from '../lib/selectors';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { buildBreadcrumbListJsonLd, getSiteUrl } from '../lib/seo';
 import { useProgress } from '../store/useProgress';
 import { prefetchQuestionModules } from '../lib/prefetch';
 import { useViewport } from '../hooks/useViewport';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { ProgressRing } from '../components/ui/ProgressRing';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function Part2CategoryListPage() {
   const { category: catSlug = '' } = useParams();
   const category = getPart2CategoryBySlug(catSlug);
   const { isDesktop } = useViewport();
+  const siteUrl = getSiteUrl();
   const practised = useProgress((s) => s.practised);
   const lastVisited = useProgress((s) =>
     category ? s.lastVisitedByTopic[`part-2:${category.slug}`] : undefined,
   );
-
-  usePageTitle(category ? `${category.category} · Part 2` : 'Category Not Found');
 
   useEffect(() => {
     if (category) prefetchQuestionModules(isDesktop);
@@ -28,6 +28,12 @@ export function Part2CategoryListPage() {
   if (!category) {
     return (
       <PageTransition>
+        <SeoHead
+          title="Category Not Found"
+          description="The requested IELTS Speaking Part 2 category could not be found."
+          path={`/speaking/part-2/${catSlug}`}
+          noindex
+        />
         <div className="rounded-3xl bg-white p-8 text-center card-shadow">
           <h1 className="text-2xl font-extrabold text-[#101828]">Category Not Found</h1>
           <Link
@@ -54,6 +60,18 @@ export function Part2CategoryListPage() {
 
   return (
     <PageTransition flipTargetSelector="[data-flip-target='topic-title']">
+      <SeoHead
+        title={`${category.category} · Part 2`}
+        description={`Practice ${category.cards.length} IELTS Speaking Part 2 Cue Cards under ${category.category} with 1-min prep + 2-min speak timers and Band 8 models.`}
+        path={`/speaking/part-2/${category.slug}`}
+        jsonLd={[
+          buildBreadcrumbListJsonLd(siteUrl, [
+            { name: 'Home', path: '/' },
+            { name: 'Part 2', path: '/speaking/part-2' },
+            { name: category.category, path: `/speaking/part-2/${category.slug}` },
+          ]),
+        ]}
+      />
       <Breadcrumbs
         items={[
           { label: 'Speaking', to: '/speaking' },
@@ -108,7 +126,7 @@ export function Part2CategoryListPage() {
             <Link
               key={card.id}
               to={`/speaking/part-2/${category.slug}/${encodeURIComponent(card.id)}`}
-              className="group flex flex-col justify-between rounded-3xl bg-white p-5 card-shadow transition-transform hover:-translate-y-0.5"
+              className="perf-list-item perf-card group flex flex-col justify-between rounded-3xl bg-white p-5 card-shadow transition-transform hover:-translate-y-0.5"
             >
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-[#6B7280]">

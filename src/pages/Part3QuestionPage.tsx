@@ -1,12 +1,18 @@
 import { Link, useParams } from 'react-router-dom';
 import { getQuestionNavContext, getQuestionPromptModel } from '../lib/selectors';
-import { usePageTitle } from '../hooks/usePageTitle';
+import {
+  buildBreadcrumbListJsonLd,
+  buildLearningResourceJsonLd,
+  getSiteUrl,
+} from '../lib/seo';
 import { PageTransition } from '../components/layout/PageTransition';
 import { QuestionScreen } from '../components/speaking/QuestionScreen';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function Part3QuestionPage() {
   const { topic: topicSlug = '', questionId = '' } = useParams();
   const decodedId = decodeURIComponent(questionId);
+  const siteUrl = getSiteUrl();
 
   const prompt = getQuestionPromptModel('part-3', topicSlug, decodedId);
   const navContext = getQuestionNavContext({
@@ -15,15 +21,15 @@ export function Part3QuestionPage() {
     itemId: decodedId,
   });
 
-  usePageTitle(
-    prompt
-      ? `${prompt.promptText.slice(0, 48)} · ${prompt.topicTitle}`
-      : 'Question Not Found',
-  );
-
   if (!prompt || !navContext) {
     return (
       <PageTransition>
+        <SeoHead
+          title="Question Not Found"
+          description="The requested IELTS Speaking Part 3 question could not be found."
+          path={`/speaking/part-3/${topicSlug}`}
+          noindex
+        />
         <div className="rounded-3xl bg-white p-8 text-center card-shadow">
           <h1 className="text-2xl font-extrabold text-[#101828]">Question Not Found</h1>
           <Link
@@ -37,8 +43,30 @@ export function Part3QuestionPage() {
     );
   }
 
+  const routePath = `/speaking/part-3/${topicSlug}/${encodeURIComponent(prompt.id)}`;
+
   return (
     <PageTransition key={prompt.id} directional>
+      <SeoHead
+        title={`${prompt.promptText} · ${prompt.topicTitle}`}
+        description={`IELTS Speaking Part 3 (${prompt.topicTitle}): "${prompt.promptText}" Practice PEEL structure & Band 8+ model answers.`}
+        path={routePath}
+        jsonLd={[
+          buildBreadcrumbListJsonLd(siteUrl, [
+            { name: 'Home', path: '/' },
+            { name: 'Part 3', path: '/speaking/part-3' },
+            { name: prompt.topicTitle, path: prompt.topicRoute },
+            { name: `Q${navContext.index + 1}`, path: routePath },
+          ]),
+          buildLearningResourceJsonLd(siteUrl, {
+            name: prompt.promptText,
+            description: `IELTS Part 3 Discussion (${prompt.topicTitle})`,
+            path: routePath,
+            learningResourceType: 'Discussion Prompt',
+            about: prompt.topicTitle,
+          }),
+        ]}
+      />
       <QuestionScreen prompt={prompt} navContext={navContext} />
     </PageTransition>
   );

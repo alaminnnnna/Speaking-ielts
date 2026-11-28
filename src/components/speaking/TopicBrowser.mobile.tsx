@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Search } from 'lucide-react';
 import { ProgressRing } from '../ui/ProgressRing';
@@ -15,17 +15,18 @@ export function TopicBrowserMobile({
   showFilters = true,
 }: TopicBrowserProps) {
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [filter, setFilter] = useState<FilterMode>('all');
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     return items.filter((item) => {
       if (filter === 'ready' && item.readyCount === 0) return false;
       if (filter === 'practised' && item.doneCount === 0) return false;
       if (!q) return true;
       return item.title.toLowerCase().includes(q) || item.searchText.toLowerCase().includes(q);
     });
-  }, [items, query, filter]);
+  }, [items, deferredQuery, filter]);
 
   return (
     <div className="space-y-4">
@@ -83,7 +84,7 @@ export function TopicBrowserMobile({
               key={item.id}
               to={item.to}
               data-flip-source="topic-title"
-              className="flex min-h-[68px] items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 inner-highlight card-shadow active:bg-[#FAFAFA]"
+              className="perf-list-item perf-card flex min-h-[68px] items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 inner-highlight card-shadow active:bg-[#FAFAFA]"
             >
               <div className="flex min-w-0 items-center gap-3">
                 <ProgressRing

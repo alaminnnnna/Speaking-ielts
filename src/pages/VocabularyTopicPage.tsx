@@ -4,11 +4,16 @@ import {
   findSpeakingTopicsForVocabTopic,
   getVocabTopicBySlug,
 } from '../lib/selectors';
-import { usePageTitle } from '../hooks/usePageTitle';
+import {
+  buildBreadcrumbListJsonLd,
+  buildLearningResourceJsonLd,
+  getSiteUrl,
+} from '../lib/seo';
 import { useProgress } from '../store/useProgress';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { VocabStudy, type VocabStudyMode } from '../components/vocab/VocabStudy';
+import { SeoHead } from '../components/seo/SeoHead';
 
 const VALID_MODES: VocabStudyMode[] = ['browse', 'flashcards', 'quiz', 'type-it'];
 
@@ -27,10 +32,9 @@ export function VocabularyTopicPage() {
   const cardIndex = Number.isFinite(cardParam) && cardParam >= 0 ? Math.floor(cardParam) : 0;
 
   const resolved = getVocabTopicBySlug(topicSlug);
+  const siteUrl = getSiteUrl();
   const vocabScores = useProgress((s) => s.vocabScores);
   const setLastContinue = useProgress((s) => s.setLastContinue);
-
-  usePageTitle(resolved ? `${resolved.data.topic} · Vocabulary` : 'Topic Not Found');
 
   useEffect(() => {
     if (!resolved) return;
@@ -45,6 +49,12 @@ export function VocabularyTopicPage() {
   if (!resolved) {
     return (
       <PageTransition>
+        <SeoHead
+          title="Vocabulary Not Found"
+          description="The requested vocabulary set was not found."
+          path={`/vocabulary/${topicSlug}`}
+          noindex
+        />
         <div className="rounded-3xl bg-white p-8 text-center card-shadow">
           <h1 className="text-2xl font-extrabold text-[#101828]">Vocabulary Topic Not Found</h1>
           <Link
@@ -78,8 +88,29 @@ export function VocabularyTopicPage() {
     setParams({ card: String(idx) }, { replace: true });
   };
 
+  const vocabPath = `/vocabulary/${data.slug}`;
+
   return (
     <PageTransition>
+      <SeoHead
+        title={`${data.topic} · Vocabulary`}
+        description={`Learn ${data.words.length} Band 6 to Band 8 vocabulary upgrades for ${data.topic} with Bengali meanings, interactive flashcards, quiz, and typing drills.`}
+        path={vocabPath}
+        jsonLd={[
+          buildBreadcrumbListJsonLd(siteUrl, [
+            { name: 'Home', path: '/' },
+            { name: 'Vocabulary', path: '/vocabulary' },
+            { name: data.topic, path: vocabPath },
+          ]),
+          buildLearningResourceJsonLd(siteUrl, {
+            name: `${data.topic} — Band 6 to Band 8 Vocabulary`,
+            description: `${data.words.length} IELTS lexical upgrades with Bengali meanings.`,
+            path: vocabPath,
+            learningResourceType: 'Vocabulary Deck',
+            about: data.topic,
+          }),
+        ]}
+      />
       <Breadcrumbs
         items={[
           { label: 'Vocabulary', to: '/vocabulary' },

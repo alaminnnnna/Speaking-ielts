@@ -44,7 +44,7 @@ export function CommandPalette() {
     >
       <div
         onClick={() => setCommandOpen(false)}
-        className="fixed inset-0 bg-[#101828]/45 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-[#101828]/50"
       />
 
       <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-[#E5E7EB] bg-white shadow-2xl">

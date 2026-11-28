@@ -19,6 +19,8 @@ export default defineConfig(() => {
           'pwa-192x192.png',
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
+          'og-default.png',
+          'og-default.svg',
         ],
         manifest: {
           id: '/',
@@ -95,7 +97,7 @@ export default defineConfig(() => {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff,woff2}'],
           maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /\/sitemap.*\.xml$/, /\/robots\.txt$/],
           runtimeCaching: [
             {
               urlPattern: ({ request }) => request.mode === 'navigate',

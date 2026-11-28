@@ -263,3 +263,91 @@ test('Royal GSAP tokens are defined and zero motion/react leftovers exist in src
     );
   }
 });
+
+import {
+  ABOUT_FAQS,
+  formatSeoTitle,
+  safeJsonLdStringify,
+  truncateMetaDesc,
+  truncateSeoTitle,
+} from '../src/lib/seo.ts';
+import { stepDownPerfTier } from '../src/lib/perf.ts';
+import { getPerfScaledDuration } from '../src/lib/motion.ts';
+
+test('SEO helpers enforce character budgets and escape XSS payloads in JSON-LD', () => {
+  const longTitle =
+    'A Very Long IELTS Speaking Part 2 Cue Card Title That Clearly Exceeds Sixty Characters In Total';
+  assert.ok(truncateSeoTitle(longTitle).length <= 60);
+  assert.ok(formatSeoTitle(longTitle).length <= 60);
+  assert.equal(formatSeoTitle(formatSeoTitle('About & Developer')), 'About & Developer | Alaminnna');
+  assert.equal(formatSeoTitle(formatSeoTitle()), formatSeoTitle());
+
+  const longDesc =
+    'This meta description talks extensively about IELTS Speaking Part 1 Part 2 Part 3 practice prompts with Bengali vocabulary upgrades, local IndexedDB audio recording, and interactive learning loops across every device.';
+  assert.ok(truncateMetaDesc(longDesc).length <= 160);
+
+  const serialized = safeJsonLdStringify({ q: '</script><script>alert(1)</script>&test' });
+  assert.equal(serialized.includes('</script>'), false);
+  assert.equal(serialized.includes('\\u003c/script\\u003e'), true);
+});
+
+test('About page FAQs and changelog data match required counts and shape', () => {
+  assert.equal(ABOUT_FAQS.length, 6);
+  const changelog = loadDataJson('changelog.json') as {
+    version: string;
+    entries: Array<{
+      version: string;
+      date: string;
+      title: string;
+      notes: string[];
+    }>;
+  };
+  assert.match(changelog.version, /^v?\d+\.\d+\.\d+/);
+  assert.ok(Array.isArray(changelog.entries) && changelog.entries.length >= 3);
+  assert.match(changelog.entries[0].version, /^v?\d+\.\d+\.\d+/);
+  assert.ok(Array.isArray(changelog.entries[0].notes) && changelog.entries[0].notes.length > 0);
+});
+
+test('Perf engine tier step-down and duration scaling behave deterministically', () => {
+  assert.equal(stepDownPerfTier('full'), 'balanced');
+  assert.equal(stepDownPerfTier('balanced'), 'lite');
+  assert.equal(stepDownPerfTier('lite'), 'lite');
+
+  assert.equal(getPerfScaledDuration(0.5, 'full'), 0.5);
+  assert.equal(getPerfScaledDuration(0.5, 'balanced'), 0.4);
+  assert.ok(getPerfScaledDuration(0.5, 'lite') <= 0.2);
+});
+
+test('Zero layout-thrashing animations, transition-all, or un-gated backdrop-blur in src/', () => {
+  const walk = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      return entry.isDirectory() ? walk(full) : [full];
+    });
+
+  const srcDir = path.resolve(process.cwd(), 'src');
+  const files = walk(srcDir).filter((f) => /\.(ts|tsx|css)$/.test(f));
+
+  for (const file of files) {
+    const content = fs.readFileSync(file, 'utf-8');
+    const rel = path.relative(process.cwd(), file);
+
+    assert.equal(
+      /\btransition-all\b/.test(content),
+      false,
+      `Found forbidden transition-all in ${rel}`,
+    );
+    assert.equal(
+      /height:\s*['"]auto['"]/.test(content),
+      false,
+      `Found layout height:'auto' animation in ${rel}`,
+    );
+    if (file.endsWith('.tsx') || file.endsWith('.ts')) {
+      assert.equal(
+        /\bbackdrop-blur\b/.test(content),
+        false,
+        `Found ungated Tailwind backdrop-blur in ${rel} (use .nav-glass instead)`,
+      );
+    }
+  }
+});

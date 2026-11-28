@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api
+Disallow: /progress
+Disallow: /offline
+
+Sitemap: https://speaking-with-alaminnna.vercel.app/sitemap.xml

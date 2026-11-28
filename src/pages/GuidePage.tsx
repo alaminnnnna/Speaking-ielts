@@ -1,13 +1,25 @@
 import { BAND_CRITERIA, EXAM_PARTS_GUIDE } from '../lib/constants';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { buildBreadcrumbListJsonLd, getSiteUrl } from '../lib/seo';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function GuidePage() {
-  usePageTitle('Band 8 Examiner Guide');
+  const siteUrl = getSiteUrl();
 
   return (
     <PageTransition>
+      <SeoHead
+        title="Band 8 Examiner Guide"
+        description="Understand how IELTS Speaking examiners score Band 6 vs Band 8 across Fluency, Lexical Resource, Grammar & Pronunciation with Bengali tips."
+        path="/guide"
+        jsonLd={[
+          buildBreadcrumbListJsonLd(siteUrl, [
+            { name: 'Home', path: '/' },
+            { name: 'Band 8 Guide', path: '/guide' },
+          ]),
+        ]}
+      />
       <Breadcrumbs items={[{ label: 'Band 8 Guide' }]} />
 
       <div className="max-w-3xl">

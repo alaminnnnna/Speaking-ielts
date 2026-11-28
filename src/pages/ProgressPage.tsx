@@ -21,21 +21,23 @@ import {
   MAX_RECORDINGS,
 } from '../lib/storage';
 import { preloadTickAudio } from '../lib/haptics';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { syncHtmlPerfAttribute } from '../lib/perf';
 import { useProgress } from '../store/useProgress';
-import { useSettings } from '../store/useSettings';
+import { useSettings, type PerfMode } from '../store/useSettings';
 import { usePWA } from '../hooks/usePWA';
 import { useHaptics } from '../hooks/useHaptics';
+import { usePerfTier } from '../hooks/usePerfTier';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { ProgressRing } from '../components/ui/ProgressRing';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function ProgressPage() {
-  usePageTitle('Your Progress & Settings');
   const progress = useProgress();
   const settings = useSettings();
   const pwa = usePWA();
   const haptics = useHaptics();
+  const activePerfTier = usePerfTier();
   const stats = getCoverageStats();
   const allPairs = getAllVocabPairs();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -108,6 +110,12 @@ export function ProgressPage() {
 
   return (
     <PageTransition>
+      <SeoHead
+        title="Progress & Settings"
+        description="Track your speaking practice progress, offline bundle, recordings, haptics, and animation performance settings."
+        path="/progress"
+        noindex
+      />
       <Breadcrumbs items={[{ label: 'Progress & Settings' }]} />
 
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -248,11 +256,11 @@ export function ProgressPage() {
           <div className="flex items-center gap-2">
             <Sliders className="h-4 w-4 text-[#101828]" />
             <h2 className="text-lg font-extrabold text-[#101828]">
-              Haptics, Sound &amp; Motion
+              Haptics, Sound, Motion &amp; Performance
             </h2>
           </div>
           <p className="mt-1 text-xs text-[#6B7280]">
-            Tailor tactile pulses, optional subtle sound ticks, and animation intensity.
+            Tailor tactile pulses, subtle acoustic ticks, and frame-rate tier on any phone or PC.
           </p>
 
           <div className="mt-5 space-y-4">
@@ -359,6 +367,40 @@ export function ProgressPage() {
                     )}
                   >
                     {mode.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Performance Tier (90fps Engine) */}
+            <div className="flex flex-col justify-between gap-3 rounded-2xl bg-[#FAFAFA] px-4 py-3 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-sm font-extrabold text-[#101828]">Performance Tier</p>
+                <p className="text-xs text-[#6B7280]">
+                  Active:{' '}
+                  <strong className="capitalize text-[#101828]">
+                    {settings.perfMode === 'auto' ? `Auto (${activePerfTier})` : activePerfTier}
+                  </strong>
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-1 rounded-full border border-[#E5E7EB] bg-white p-1">
+                {(['auto', 'full', 'balanced', 'lite'] as PerfMode[]).map((tier) => (
+                  <button
+                    key={tier}
+                    type="button"
+                    data-haptic="select"
+                    onClick={() => {
+                      settings.setPerfMode(tier);
+                      syncHtmlPerfAttribute();
+                    }}
+                    className={cn(
+                      'min-h-[32px] rounded-full px-2.5 text-xs font-extrabold capitalize transition-colors',
+                      settings.perfMode === tier
+                        ? 'bg-[#FFD400] text-[#101828]'
+                        : 'text-[#6B7280] hover:text-[#101828]',
+                    )}
+                  >
+                    {tier}
                   </button>
                 ))}
               </div>

@@ -1,365 +1,370 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import {
-  BookOpen,
-  Compass,
-  Home,
-  Layers,
-  MessageSquare,
-  Mic,
-  Search,
-  Sparkles,
-  SquareStack,
-  TrendingUp,
-} from 'lucide-react';
-import { coreVocabTopics } from '../../data';
+import { BookOpen, Home, Info, Mic, TrendingUp } from 'lucide-react';
 import { cn } from '../../lib/utils';
-import { EASE, Observer, gsap, isMotionReduced, useGSAP } from '../../lib/motion';
+import { getActivePerfTier } from '../../lib/perf';
+import { EASE, Observer, getPerfScaledDuration, gsap, isMotionReduced, useGSAP } from '../../lib/motion';
 import { navigateWithTransition } from '../../lib/transitionController';
 import { useHaptics } from '../../hooks/useHaptics';
 import { useUI } from '../../store/useUI';
 
-interface FloatingNavItem {
-  id: string;
+export interface PrimaryTabItem {
+  id: 'home' | 'speaking' | 'vocabulary' | 'progress' | 'about';
   to: string;
   label: string;
   icon: typeof Home;
   match: (pathname: string) => boolean;
 }
 
+export const PRIMARY_MOBILE_TABS: PrimaryTabItem[] = [
+  { id: 'home', to: '/', label: 'Home', icon: Home, match: (p) => p === '/' },
+  {
+    id: 'speaking',
+    to: '/speaking',
+    label: 'Speaking',
+    icon: Mic,
+    match: (p) => p.startsWith('/speaking'),
+  },
+  {
+    id: 'vocabulary',
+    to: '/vocabulary',
+    label: 'Vocabulary',
+    icon: BookOpen,
+    match: (p) => p.startsWith('/vocabulary'),
+  },
+  {
+    id: 'progress',
+    to: '/progress',
+    label: 'Progress',
+    icon: TrendingUp,
+    match: (p) => p === '/progress',
+  },
+  {
+    id: 'about',
+    to: '/about',
+    label: 'About',
+    icon: Info,
+    match: (p) => p === '/about',
+  },
+];
+
+const NEON_WIDTH = 50;
+
 export function MobileFloatingNav() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isRecording = useUI((s) => s.isRecording);
   const setTransitionKind = useUI((s) => s.setTransitionKind);
-  const setCommandOpen = useUI((s) => s.setCommandOpen);
   const { trigger } = useHaptics();
 
   const barRef = useRef<HTMLElement>(null);
-  const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const lampRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
-  const iconRefs = useRef<Map<string, HTMLSpanElement>>(new Map());
+  const neonRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const iconRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const firstMountRef = useRef(true);
 
-  const [maskStyle, setMaskStyle] = useState<string>('none');
-  const [longPressId, setLongPressId] = useState<string | null>(null);
-  const longPressTimerRef = useRef<number | null>(null);
-  const isPointerHoveringRef = useRef(false);
-  const lastSnapIdRef = useRef<string | null>(null);
+  const [previewId, setPreviewId] = useState<string | null>(null);
+  const isDraggingRef = useRef(false);
+  const suppressClickRef = useRef(false);
 
-  const firstVocabSlug = coreVocabTopics[0]?.slug ?? 'environment';
+  const activeIndex = useMemo(() => {
+    const idx = PRIMARY_MOBILE_TABS.findIndex((t) => t.match(pathname));
+    return idx >= 0 ? idx : 0;
+  }, [pathname]);
 
-  const items = useMemo<FloatingNavItem[]>(
-    () => [
-      { id: 'home', to: '/', label: 'Home', icon: Home, match: (p) => p === '/' },
-      {
-        id: 'part1',
-        to: '/speaking/part-1',
-        label: 'Part 1',
-        icon: Mic,
-        match: (p) => p.startsWith('/speaking/part-1'),
-      },
-      {
-        id: 'part2',
-        to: '/speaking/part-2',
-        label: 'Part 2',
-        icon: Layers,
-        match: (p) => p.startsWith('/speaking/part-2'),
-      },
-      {
-        id: 'part3',
-        to: '/speaking/part-3',
-        label: 'Part 3',
-        icon: MessageSquare,
-        match: (p) => p.startsWith('/speaking/part-3'),
-      },
-      {
-        id: 'mock',
-        to: '/speaking/mock-test',
-        label: 'Mock Test',
-        icon: Sparkles,
-        match: (p) => p.startsWith('/speaking/mock-test'),
-      },
-      {
-        id: 'vocab',
-        to: '/vocabulary',
-        label: 'Vocabulary',
-        icon: BookOpen,
-        match: (p) => p.startsWith('/vocabulary') && !p.includes('/flashcards'),
-      },
-      {
-        id: 'flashcards',
-        to: `/vocabulary/${firstVocabSlug}/flashcards`,
-        label: 'Flashcards',
-        icon: SquareStack,
-        match: (p) => p.includes('/flashcards'),
-      },
-      {
-        id: 'progress',
-        to: '/progress',
-        label: 'Progress',
-        icon: TrendingUp,
-        match: (p) => p === '/progress',
-      },
-      {
-        id: 'guide',
-        to: '/guide',
-        label: 'Guide',
-        icon: Compass,
-        match: (p) => p === '/guide',
-      },
-      {
-        id: 'search',
-        to: '/search',
-        label: 'Search',
-        icon: Search,
-        match: (p) => p === '/search',
-      },
-    ],
-    [firstVocabSlug],
-  );
+  const activeItem = PRIMARY_MOBILE_TABS[activeIndex];
 
-  const activeItem = useMemo(
-    () => items.find((i) => i.match(pathname)) ?? items[0],
-    [items, pathname],
-  );
-
-  // Sync edge fade masks when scrolling horizontally
-  const updateEdgeMask = useCallback(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    const { scrollLeft, scrollWidth, clientWidth } = scroller;
-    const hasLeft = scrollLeft > 6;
-    const hasRight = scrollLeft + clientWidth < scrollWidth - 6;
-
-    if (!hasLeft && !hasRight) {
-      setMaskStyle('none');
-    } else if (hasLeft && hasRight) {
-      setMaskStyle(
-        'linear-gradient(to right, transparent 0px, black 22px, black calc(100% - 22px), transparent 100%)',
-      );
-    } else if (hasLeft) {
-      setMaskStyle('linear-gradient(to right, transparent 0px, black 24px, black 100%)');
-    } else {
-      setMaskStyle(
-        'linear-gradient(to right, black 0px, black calc(100% - 24px), transparent 100%)',
-      );
+  const getTabCenterX = useCallback((idx: number): number => {
+    const track = trackRef.current;
+    const btn = tabRefs.current[idx];
+    if (!track || !btn) return 0;
+    const trackWidth = track.clientWidth;
+    if (trackWidth > 0) {
+      const colW = trackWidth / PRIMARY_MOBILE_TABS.length;
+      return colW * idx + colW / 2 - NEON_WIDTH / 2;
     }
+    return 0;
   }, []);
 
-  // Measure target lamp position relative to scroll track
-  const moveIndicatorToId = useCallback(
-    (id: string, immediate = false) => {
-      const btn = itemRefs.current.get(id);
-      const track = trackRef.current;
-      const lamp = lampRef.current;
-      const glow = glowRef.current;
-      if (!btn || !track || !lamp || !glow) return;
-
-      const trackRect = track.getBoundingClientRect();
-      const btnRect = btn.getBoundingClientRect();
-      const x = btnRect.left - trackRect.left + btnRect.width / 2;
-      const targetScaleX = Math.max(0.75, Math.min(1.4, (btnRect.width - 14) / 52));
+  const snapNeonToIndex = useCallback(
+    (idx: number, immediate = false) => {
+      const neon = neonRef.current;
+      if (!neon) return;
+      const targetX = getTabCenterX(idx);
 
       if (immediate || isMotionReduced()) {
-        gsap.set(lamp, { x: x - 26, scaleX: targetScaleX, opacity: 1 });
-        gsap.set(glow, { x: x - 14, opacity: 0.9 });
-      } else {
-        gsap.to(lamp, {
-          x: x - 26,
-          scaleX: targetScaleX,
-          opacity: 1,
-          duration: 0.6,
-          ease: EASE.royal,
-          overwrite: 'auto',
-        });
-        gsap.to(glow, {
-          x: x - 14,
-          opacity: 0.9,
-          duration: 0.6,
-          ease: EASE.royal,
-          overwrite: 'auto',
-        });
+        gsap.set(neon, { x: targetX, opacity: 1, force3D: true });
+        return;
       }
+
+      gsap.to(neon, {
+        x: targetX,
+        opacity: 1,
+        duration: getPerfScaledDuration(0.5),
+        ease: EASE.royal,
+        force3D: true,
+        overwrite: 'auto',
+      });
     },
-    [],
+    [getTabCenterX],
   );
 
-  // Auto-center active item smoothly on route change
   useLayoutEffect(() => {
-    const scroller = scrollerRef.current;
-    const btn = itemRefs.current.get(activeItem.id);
-    if (!scroller || !btn) return;
+    const immediate = firstMountRef.current;
+    firstMountRef.current = false;
+    snapNeonToIndex(activeIndex, immediate);
+  }, [activeIndex, snapNeonToIndex]);
 
-    moveIndicatorToId(activeItem.id, false);
-
-    const targetScrollLeft = Math.max(
-      0,
-      Math.min(
-        scroller.scrollWidth - scroller.clientWidth,
-        btn.offsetLeft - scroller.clientWidth / 2 + btn.offsetWidth / 2,
-      ),
-    );
-
-    if (isMotionReduced()) {
-      scroller.scrollLeft = targetScrollLeft;
-      updateEdgeMask();
-      return;
-    }
-
-    gsap.to(scroller, {
-      scrollTo: { x: targetScrollLeft },
-      duration: 0.6,
-      ease: EASE.royal,
-      overwrite: 'auto',
-      onUpdate: updateEdgeMask,
-    });
-  }, [activeItem.id, moveIndicatorToId, updateEdgeMask]);
-
-  // Keep lamp aligned on horizontal scroll and resize/orientation changes
   useEffect(() => {
-    const scroller = scrollerRef.current;
     const track = trackRef.current;
-    if (!scroller || !track) return;
-
-    updateEdgeMask();
-
-    const onScrollOrResize = () => {
-      updateEdgeMask();
-      if (!isPointerHoveringRef.current) {
-        moveIndicatorToId(activeItem.id, true);
+    if (!track) return;
+    const onResize = () => {
+      if (!isDraggingRef.current) {
+        snapNeonToIndex(activeIndex, true);
       }
     };
-
-    const ro = new ResizeObserver(onScrollOrResize);
-    ro.observe(scroller);
+    const ro = new ResizeObserver(onResize);
     ro.observe(track);
-    scroller.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('orientationchange', onScrollOrResize);
-
+    window.addEventListener('orientationchange', onResize);
     return () => {
       ro.disconnect();
-      scroller.removeEventListener('scroll', onScrollOrResize);
-      window.removeEventListener('orientationchange', onScrollOrResize);
+      window.removeEventListener('orientationchange', onResize);
     };
-  }, [activeItem.id, moveIndicatorToId, updateEdgeMask]);
+  }, [activeIndex, snapNeonToIndex]);
 
-  // Magnetic hover / finger-drag spotlight + nearest-icon pull
+  const navigateToTabIndex = useCallback(
+    (nextIndex: number) => {
+      const clamped = Math.max(0, Math.min(PRIMARY_MOBILE_TABS.length - 1, nextIndex));
+      const target = PRIMARY_MOBILE_TABS[clamped];
+      if (!target || isRecording) return;
+
+      const direction: 1 | -1 = clamped >= activeIndex ? 1 : -1;
+      trigger('select');
+      snapNeonToIndex(clamped, false);
+
+      if (target.to === pathname) return;
+      setTransitionKind('sibling');
+      navigateWithTransition(target.to, navigate, { kind: 'sibling', direction });
+    },
+    [activeIndex, isRecording, navigate, pathname, setTransitionKind, snapNeonToIndex, trigger],
+  );
+
+  // Full 1:1 drag-to-navigate on the neon pill or horizontal swipe across the bar
   useEffect(() => {
-    const scroller = scrollerRef.current;
     const track = trackRef.current;
-    const lamp = lampRef.current;
-    const glow = glowRef.current;
-    if (!scroller || !track || !lamp || !glow) return;
+    const neon = neonRef.current;
+    if (!track || !neon) return;
 
-    const lampX = gsap.quickTo(lamp, 'x', { duration: 0.35, ease: EASE.ui });
-    const glowX = gsap.quickTo(glow, 'x', { duration: 0.35, ease: EASE.ui });
+    let pointerId: number | null = null;
+    let startX = 0;
+    let startY = 0;
+    let startNeonX = 0;
+    let horizontalEngaged = false;
+    let lastMoveX = 0;
+    let lastMoveTime = 0;
+    let velocityX = 0;
 
-    const resetPulls = () => {
+    const resetIconPulls = () => {
       iconRefs.current.forEach((iconEl) => {
+        if (!iconEl) return;
         gsap.to(iconEl, {
           x: 0,
           scale: 1,
-          duration: 0.4,
+          duration: getPerfScaledDuration(0.32),
           ease: EASE.ui,
+          force3D: true,
           overwrite: 'auto',
         });
       });
+      setPreviewId(null);
     };
 
-    const findNearest = (clientX: number) => {
-      let bestId = activeItem.id;
-      let bestDist = Infinity;
-      let bestCenterTrackX = 0;
-      const trackRect = track.getBoundingClientRect();
+    const onPointerDown = (e: PointerEvent) => {
+      if (isRecording || e.button > 0) return;
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      lastMoveX = e.clientX;
+      lastMoveTime = performance.now();
+      velocityX = 0;
+      startNeonX = getTabCenterX(activeIndex);
+      horizontalEngaged = false;
 
-      items.forEach((item) => {
-        const btn = itemRefs.current.get(item.id);
-        if (!btn) return;
-        const r = btn.getBoundingClientRect();
-        const centerClientX = r.left + r.width / 2;
-        const dist = Math.abs(clientX - centerClientX);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestId = item.id;
-          bestCenterTrackX = centerClientX - trackRect.left;
+      // Capture immediately if touch/mouse begins right over the active neon pill zone
+      const rect = track.getBoundingClientRect();
+      const colW = rect.width / PRIMARY_MOBILE_TABS.length;
+      const pointerIdx = Math.floor((e.clientX - rect.left) / Math.max(1, colW));
+      if (pointerIdx === activeIndex && e.pointerType !== 'mouse') {
+        horizontalEngaged = true;
+        isDraggingRef.current = true;
+        try {
+          track.setPointerCapture(pointerId);
+        } catch {
+          // Ignore unsupported capture
         }
-      });
-
-      return { bestId, bestDist, bestCenterTrackX, trackRect };
+      }
     };
 
-    const handlePointerMove = (e: PointerEvent) => {
-      if (isMotionReduced() || isRecording) return;
-      isPointerHoveringRef.current = true;
-      const trackRect = track.getBoundingClientRect();
-      const pointerTrackX = e.clientX - trackRect.left;
-      lampX(pointerTrackX - 26);
-      glowX(pointerTrackX - 14);
+    const onPointerMove = (e: PointerEvent) => {
+      if (pointerId !== e.pointerId || isRecording) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
 
-      const { bestId } = findNearest(e.clientX);
-      if (bestId !== lastSnapIdRef.current) {
-        lastSnapIdRef.current = bestId;
+      if (!horizontalEngaged) {
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          horizontalEngaged = true;
+          isDraggingRef.current = true;
+          suppressClickRef.current = true;
+          try {
+            track.setPointerCapture(pointerId);
+          } catch {
+            // Ignore
+          }
+        } else {
+          return;
+        }
       }
 
-      // Subtle 4-6px magnetic pull + 1.06 scale toward pointer
-      items.forEach((item) => {
-        const btn = itemRefs.current.get(item.id);
-        const iconEl = iconRefs.current.get(item.id);
-        if (!btn || !iconEl) return;
-        const r = btn.getBoundingClientRect();
-        const centerX = r.left + r.width / 2;
-        const delta = e.clientX - centerX;
-        const dist = Math.abs(delta);
-        if (dist < 56) {
+      const now = performance.now();
+      const dt = Math.max(1, now - lastMoveTime);
+      velocityX = (e.clientX - lastMoveX) / dt;
+      lastMoveX = e.clientX;
+      lastMoveTime = now;
+
+      const trackWidth = track.clientWidth;
+      const minX = getTabCenterX(0);
+      const maxX = getTabCenterX(PRIMARY_MOBILE_TABS.length - 1);
+      const rawX = startNeonX + dx;
+      const clampedX = Math.max(minX, Math.min(maxX, rawX));
+
+      // 1:1 GPU transform follow on the single neon indicator
+      gsap.set(neon, { x: clampedX, force3D: true });
+
+      // Magnetic pull (<=5px) + scale(1.06) & active color preview on nearest tab
+      const neonCenter = clampedX + NEON_WIDTH / 2;
+      const colW = trackWidth / PRIMARY_MOBILE_TABS.length;
+      const nearestIdx = Math.max(
+        0,
+        Math.min(PRIMARY_MOBILE_TABS.length - 1, Math.floor(neonCenter / Math.max(1, colW))),
+      );
+      setPreviewId(PRIMARY_MOBILE_TABS[nearestIdx].id);
+
+      PRIMARY_MOBILE_TABS.forEach((_, i) => {
+        const iconEl = iconRefs.current[i];
+        if (!iconEl) return;
+        const tabCenter = colW * i + colW / 2;
+        const delta = neonCenter - tabCenter;
+        if (Math.abs(delta) < colW * 0.7) {
           const pull = Math.max(-5, Math.min(5, delta * 0.14));
-          const scale = item.id === bestId ? 1.06 : 1.02;
-          gsap.to(iconEl, { x: pull, scale, duration: 0.28, ease: EASE.ui, overwrite: 'auto' });
+          const scale = i === nearestIdx ? 1.06 : 1.02;
+          gsap.set(iconEl, { x: pull, scale, force3D: true });
         } else {
-          gsap.to(iconEl, { x: 0, scale: 1, duration: 0.3, ease: EASE.ui, overwrite: 'auto' });
+          gsap.set(iconEl, { x: 0, scale: 1, force3D: true });
         }
       });
     };
 
-    const handlePointerEnd = () => {
-      isPointerHoveringRef.current = false;
-      lastSnapIdRef.current = null;
-      resetPulls();
-      moveIndicatorToId(activeItem.id, false);
+    const finishDrag = (e: PointerEvent, cancelled = false) => {
+      if (pointerId !== e.pointerId) return;
+      pointerId = null;
+
+      if (!horizontalEngaged) {
+        isDraggingRef.current = false;
+        resetIconPulls();
+        return;
+      }
+
+      isDraggingRef.current = false;
+      try {
+        if (track.hasPointerCapture(e.pointerId)) {
+          track.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore
+      }
+
+      const dx = e.clientX - startX;
+      const trackWidth = track.clientWidth || 320;
+      const tabWidth = trackWidth / PRIMARY_MOBILE_TABS.length;
+      const minX = getTabCenterX(0);
+      const maxX = getTabCenterX(PRIMARY_MOBILE_TABS.length - 1);
+      const currentX = Math.max(minX, Math.min(maxX, startNeonX + dx));
+      const neonCenter = currentX + NEON_WIDTH / 2;
+      const nearestIdx = Math.max(
+        0,
+        Math.min(PRIMARY_MOBILE_TABS.length - 1, Math.floor(neonCenter / Math.max(1, tabWidth))),
+      );
+
+      resetIconPulls();
+      window.setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 60);
+
+      if (cancelled) {
+        snapNeonToIndex(activeIndex, false);
+        return;
+      }
+
+      const commitByDistance = Math.abs(dx) > tabWidth * 0.4;
+      const commitByVelocity = Math.abs(velocityX) > 0.4;
+
+      if (commitByDistance || commitByVelocity) {
+        let targetIdx = nearestIdx;
+        if (targetIdx === activeIndex) {
+          targetIdx = dx < 0 || velocityX < -0.4 ? activeIndex - 1 : activeIndex + 1;
+        }
+        targetIdx = Math.max(0, Math.min(PRIMARY_MOBILE_TABS.length - 1, targetIdx));
+        if (targetIdx !== activeIndex) {
+          navigateToTabIndex(targetIdx);
+          return;
+        }
+      }
+
+      // Snap cleanly back (power3.out, zero bounce)
+      gsap.to(neon, {
+        x: getTabCenterX(activeIndex),
+        duration: getPerfScaledDuration(0.36),
+        ease: EASE.ui,
+        force3D: true,
+        overwrite: 'auto',
+      });
     };
 
-    scroller.addEventListener('pointermove', handlePointerMove, { passive: true });
-    scroller.addEventListener('pointerleave', handlePointerEnd, { passive: true });
-    scroller.addEventListener('pointerup', handlePointerEnd, { passive: true });
-    scroller.addEventListener('pointercancel', handlePointerEnd, { passive: true });
+    const onPointerUp = (e: PointerEvent) => finishDrag(e, false);
+    const onPointerCancel = (e: PointerEvent) => finishDrag(e, true);
+
+    track.addEventListener('pointerdown', onPointerDown, { passive: true });
+    track.addEventListener('pointermove', onPointerMove, { passive: true });
+    track.addEventListener('pointerup', onPointerUp, { passive: true });
+    track.addEventListener('pointercancel', onPointerCancel, { passive: true });
 
     return () => {
-      scroller.removeEventListener('pointermove', handlePointerMove);
-      scroller.removeEventListener('pointerleave', handlePointerEnd);
-      scroller.removeEventListener('pointerup', handlePointerEnd);
-      scroller.removeEventListener('pointercancel', handlePointerEnd);
+      track.removeEventListener('pointerdown', onPointerDown);
+      track.removeEventListener('pointermove', onPointerMove);
+      track.removeEventListener('pointerup', onPointerUp);
+      track.removeEventListener('pointercancel', onPointerCancel);
     };
-  }, [activeItem.id, isRecording, items, moveIndicatorToId]);
+  }, [activeIndex, getTabCenterX, isRecording, navigateToTabIndex, snapNeonToIndex]);
 
-  // Hide on scroll down, return on scroll up (GSAP Observer)
+  // Hide on scroll down, return on scroll up (GSAP Observer, skipped on Lite tier)
   useGSAP(
     () => {
       const bar = barRef.current;
-      if (!bar || isMotionReduced()) return;
+      if (!bar || isMotionReduced() || getActivePerfTier() === 'lite') return;
 
       const obs = Observer.create({
         target: window,
         type: 'scroll,wheel,touch',
         tolerance: 14,
         onDown: () => {
-          if (window.scrollY > 120) {
+          if (window.scrollY > 120 && !isDraggingRef.current) {
             gsap.to(bar, {
-              y: 22,
+              y: 26,
               opacity: 0,
-              duration: 0.45,
+              duration: getPerfScaledDuration(0.4),
               ease: EASE.royal,
+              force3D: true,
               overwrite: 'auto',
               pointerEvents: 'none',
             });
@@ -369,8 +374,9 @@ export function MobileFloatingNav() {
           gsap.to(bar, {
             y: 0,
             opacity: isRecording ? 0.4 : 1,
-            duration: 0.45,
+            duration: getPerfScaledDuration(0.4),
             ease: EASE.royal,
+            force3D: true,
             overwrite: 'auto',
             pointerEvents: isRecording ? 'none' : 'auto',
           });
@@ -390,133 +396,133 @@ export function MobileFloatingNav() {
       if (!barRef.current) return;
       gsap.to(barRef.current, {
         opacity: isRecording ? 0.4 : 1,
-        duration: 0.3,
+        duration: 0.25,
         ease: EASE.ui,
+        force3D: true,
       });
     },
     { dependencies: [isRecording] },
   );
 
-  const handleActivateItem = (item: FloatingNavItem) => {
-    if (isRecording) return;
-    trigger('navSnap');
-    if (item.id === 'search' && pathname === '/search') {
-      setCommandOpen(true);
-      return;
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = (activeIndex + 1) % PRIMARY_MOBILE_TABS.length;
+      tabRefs.current[next]?.focus();
+      navigateToTabIndex(next);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prev = (activeIndex - 1 + PRIMARY_MOBILE_TABS.length) % PRIMARY_MOBILE_TABS.length;
+      tabRefs.current[prev]?.focus();
+      navigateToTabIndex(prev);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      tabRefs.current[0]?.focus();
+      navigateToTabIndex(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      const last = PRIMARY_MOBILE_TABS.length - 1;
+      tabRefs.current[last]?.focus();
+      navigateToTabIndex(last);
     }
-    setTransitionKind('quick');
-    navigateWithTransition(item.to, navigate, { kind: 'quick', direction: 1 });
   };
 
   return (
     <nav
       ref={barRef}
-      aria-label="Mobile floating navigation"
+      aria-label="Primary mobile navigation"
       className={cn(
-        'fixed inset-x-3.5 z-40 mx-auto h-[66px] max-w-lg rounded-[30px] border border-[#E5E7EB] bg-white/92 backdrop-blur-md transition-opacity',
+        'nav-glass fixed inset-x-3 z-40 mx-auto h-[66px] max-w-md rounded-[30px] border border-[#E5E7EB]',
         'bottom-[max(0.75rem,env(safe-area-inset-bottom))]',
         'shadow-[0_14px_38px_rgba(16,24,40,0.12),0_2px_8px_rgba(16,24,40,0.06)]',
         isRecording && 'pointer-events-none opacity-40',
       )}
     >
       <div
-        ref={scrollerRef}
-        data-lenis-prevent
-        style={{
-          WebkitMaskImage: maskStyle,
-          maskImage: maskStyle,
-        }}
-        className="no-scrollbar relative flex h-full w-full touch-pan-x snap-x snap-proximity items-center overflow-x-auto overscroll-x-contain px-2"
+        ref={trackRef}
+        role="tablist"
+        aria-label="Primary sections"
+        onKeyDown={handleKeyDown}
+        className="relative grid h-full w-full touch-pan-y select-none grid-cols-5 items-center px-1.5"
       >
-        <div ref={trackRef} className="relative flex h-full items-center">
-          {/* Top-edge Spotlight Radial Glow */}
-          <div
-            ref={glowRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 h-[10px] w-[28px] rounded-full opacity-90"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(255,212,0,0.92) 0%, rgba(255,212,0,0) 74%)',
-              filter: 'blur(4px)',
-            }}
-          />
+        {/* Single GPU-only Neon Indicator (Yellow #FFD400 Pill + Pre-blurred static SVG top spotlight glow) */}
+        <div
+          ref={neonRef}
+          aria-hidden="true"
+          style={{ width: `${NEON_WIDTH}px`, touchAction: 'none' }}
+          className="pointer-events-none absolute inset-y-0 left-0 flex flex-col items-center"
+        >
+          {/* Pre-rendered radial glow gradient (never animated blur/shadow) */}
+          <svg
+            width="44"
+            height="12"
+            viewBox="0 0 44 12"
+            fill="none"
+            className="shrink-0"
+          >
+            <defs>
+              <radialGradient id="neonTopGlow" cx="50%" cy="0%" r="70%">
+                <stop offset="0%" stopColor="#FFD400" stopOpacity="0.95" />
+                <stop offset="55%" stopColor="#FFD400" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#FFD400" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="22" cy="2" rx="20" ry="9" fill="url(#neonTopGlow)" />
+          </svg>
 
-          {/* Sliding Yellow Lamp Pill */}
-          <div
-            ref={lampRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute top-2 left-0 h-[32px] w-[52px] origin-center rounded-2xl bg-[#FFD400]"
-          />
-
-          {items.map((item) => {
-            const Icon = item.icon;
-            const active = item.id === activeItem.id;
-            return (
-              <button
-                key={item.id}
-                ref={(el) => {
-                  if (el) itemRefs.current.set(item.id, el);
-                  else itemRefs.current.delete(item.id);
-                }}
-                type="button"
-                data-haptic="navSnap"
-                aria-current={active ? 'page' : undefined}
-                aria-label={item.label}
-                onClick={() => handleActivateItem(item)}
-                onPointerDown={() => {
-                  if (longPressTimerRef.current) window.clearTimeout(longPressTimerRef.current);
-                  longPressTimerRef.current = window.setTimeout(() => {
-                    setLongPressId(item.id);
-                    trigger('select');
-                  }, 450);
-                }}
-                onPointerUp={() => {
-                  if (longPressTimerRef.current) window.clearTimeout(longPressTimerRef.current);
-                  window.setTimeout(() => setLongPressId(null), 900);
-                }}
-                onPointerCancel={() => {
-                  if (longPressTimerRef.current) window.clearTimeout(longPressTimerRef.current);
-                  setLongPressId(null);
-                }}
-                className="relative z-10 flex h-full min-w-[68px] shrink-0 snap-center flex-col items-center justify-center px-1.5 pt-1 focus-visible:outline-2 focus-visible:outline-[#FFD400]"
-              >
-                {longPressId === item.id && (
-                  <span
-                    role="tooltip"
-                    className="pointer-events-none absolute -top-9 rounded-full bg-[#101828] px-2.5 py-1 text-[10px] font-extrabold whitespace-nowrap text-white shadow-md"
-                  >
-                    {item.label}
-                  </span>
-                )}
-
-                <span
-                  ref={(el) => {
-                    if (el) iconRefs.current.set(item.id, el);
-                    else iconRefs.current.delete(item.id);
-                  }}
-                  className="inline-flex h-7 items-center justify-center"
-                >
-                  <Icon
-                    strokeWidth={active ? 2.1 : 1.75}
-                    className={cn(
-                      'h-[18px] w-[18px] transition-colors',
-                      active ? 'text-[#101828]' : 'text-[#6B7280]',
-                    )}
-                  />
-                </span>
-
-                <span
-                  className={cn(
-                    'mt-0.5 text-[10px] font-extrabold whitespace-nowrap tracking-tight text-[#101828] transition-all duration-300',
-                    active ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0',
-                  )}
-                >
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
+          {/* Yellow Pill behind active icon */}
+          <div className="-mt-1.5 h-[32px] w-full rounded-2xl bg-[#FFD400]" />
         </div>
+
+        {PRIMARY_MOBILE_TABS.map((item, idx) => {
+          const Icon = item.icon;
+          const isCurrent = item.id === activeItem.id;
+          const isHighlighted = previewId ? previewId === item.id : isCurrent;
+
+          return (
+            <button
+              key={item.id}
+              ref={(el) => {
+                tabRefs.current[idx] = el;
+              }}
+              type="button"
+              role="tab"
+              aria-selected={isCurrent}
+              aria-current={isCurrent ? 'page' : undefined}
+              tabIndex={isCurrent ? 0 : -1}
+              data-haptic="select"
+              onClick={() => {
+                if (suppressClickRef.current) return;
+                navigateToTabIndex(idx);
+              }}
+              className="relative z-10 flex h-full w-full flex-col items-center justify-center rounded-[24px] px-0.5 pt-1 focus-visible:outline-2 focus-visible:outline-[#FFD400]"
+            >
+              <span
+                ref={(el) => {
+                  iconRefs.current[idx] = el;
+                }}
+                className="inline-flex h-7 items-center justify-center"
+              >
+                <Icon
+                  strokeWidth={isHighlighted ? 2.1 : 1.75}
+                  className={cn(
+                    'h-[18px] w-[18px] transition-colors',
+                    isHighlighted ? 'text-[#101828]' : 'text-[#6B7280]',
+                  )}
+                />
+              </span>
+
+              <span
+                className={cn(
+                  'mt-0.5 text-[10px] font-extrabold whitespace-nowrap tracking-tight transition-colors',
+                  isHighlighted ? 'text-[#101828]' : 'text-[#6B7280]',
+                )}
+              >
+                {item.label}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </nav>
   );

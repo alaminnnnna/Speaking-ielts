@@ -1,12 +1,16 @@
 import { Link } from 'react-router-dom';
-import { usePageTitle } from '../hooks/usePageTitle';
 import { PageTransition } from '../components/layout/PageTransition';
+import { SeoHead } from '../components/seo/SeoHead';
 
 export function NotFoundPage() {
-  usePageTitle('Page Not Found');
-
   return (
     <PageTransition>
+      <SeoHead
+        title="Page Not Found"
+        description="That IELTS Speaking topic or page URL does not exist in the studio."
+        path="/404"
+        noindex
+      />
       <div className="mx-auto max-w-lg rounded-3xl border border-[#E5E7EB] bg-white p-10 text-center card-shadow">
         <p className="text-5xl font-extrabold tracking-tight text-[#FFD400]">404</p>
         <h1 className="mt-3 text-2xl font-extrabold text-[#101828]">Page not found</h1>

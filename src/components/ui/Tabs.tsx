@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { cn } from '../../lib/utils';
-import { EASE, gsap, isMotionReduced } from '../../lib/motion';
+import { EASE, getPerfScaledDuration, gsap, isMotionReduced } from '../../lib/motion';
 
 export interface TabOption<T extends string> {
   id: T;
@@ -15,6 +15,8 @@ interface TabsProps<T extends string> {
   layoutId?: string;
   className?: string;
 }
+
+const BASE_PILL_SIZE = 100;
 
 export function Tabs<T extends string>({
   options,
@@ -37,14 +39,16 @@ export function Tabs<T extends string>({
     const bRect = activeBtn.getBoundingClientRect();
     const x = bRect.left - cRect.left;
     const y = bRect.top - cRect.top;
+    const scaleX = bRect.width / BASE_PILL_SIZE;
+    const scaleY = bRect.height / BASE_PILL_SIZE;
 
     if (firstMountRef.current || isMotionReduced()) {
       firstMountRef.current = false;
       gsap.set(pill, {
         x,
         y,
-        width: bRect.width,
-        height: bRect.height,
+        scaleX,
+        scaleY,
         opacity: 1,
       });
       return;
@@ -53,10 +57,11 @@ export function Tabs<T extends string>({
     gsap.to(pill, {
       x,
       y,
-      width: bRect.width,
-      height: bRect.height,
-      duration: 0.52,
+      scaleX,
+      scaleY,
+      duration: getPerfScaledDuration(0.48),
       ease: EASE.royal,
+      force3D: true,
       overwrite: 'auto',
     });
   }, [value, options.length]);
@@ -73,7 +78,8 @@ export function Tabs<T extends string>({
       <span
         ref={pillRef}
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 rounded-full bg-[#FFD400] shadow-xs"
+        style={{ width: BASE_PILL_SIZE, height: BASE_PILL_SIZE, transformOrigin: 'top left' }}
+        className="pointer-events-none absolute left-0 top-0 rounded-full bg-[#FFD400]"
       />
 
       {options.map((opt) => {

@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '../../lib/utils';
-import { EASE, gsap, isMotionReduced, useGSAP } from '../../lib/motion';
+import { EASE, getPerfScaledDuration, gsap, isMotionReduced, useGSAP } from '../../lib/motion';
 
 interface AccordionProps {
   title: ReactNode;
@@ -23,7 +23,7 @@ export function Accordion({
   className,
 }: AccordionProps) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
-  const bodyRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const isOpen = controlledOpen !== undefined ? controlledOpen : internalOpen;
 
   const handleToggle = () => {
@@ -33,41 +33,24 @@ export function Accordion({
 
   useGSAP(
     () => {
-      const el = bodyRef.current;
-      if (!el) return;
+      const el = contentRef.current;
+      if (!el || !isOpen) return;
       if (isMotionReduced()) {
-        gsap.set(el, {
-          height: isOpen ? 'auto' : 0,
-          opacity: isOpen ? 1 : 0,
-          display: isOpen ? 'block' : 'none',
-        });
+        gsap.set(el, { opacity: 1, y: 0 });
         return;
       }
-      if (isOpen) {
-        gsap.set(el, { display: 'block', overflow: 'hidden' });
-        gsap.fromTo(
-          el,
-          { height: 0, opacity: 0 },
-          {
-            height: 'auto',
-            opacity: 1,
-            duration: 0.48,
-            ease: EASE.royal,
-            clearProps: 'height,overflow',
-          },
-        );
-      } else {
-        gsap.to(el, {
-          height: 0,
-          opacity: 0,
-          duration: 0.32,
-          ease: EASE.ui,
-          overflow: 'hidden',
-          onComplete: () => {
-            if (bodyRef.current) gsap.set(bodyRef.current, { display: 'none' });
-          },
-        });
-      }
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: -6 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: getPerfScaledDuration(0.32),
+          ease: EASE.royal,
+          force3D: true,
+          clearProps: 'transform,opacity,willChange',
+        },
+      );
     },
     { dependencies: [isOpen] },
   );
@@ -75,8 +58,8 @@ export function Accordion({
   return (
     <div
       className={cn(
-        'rounded-2xl border border-[#E5E7EB] bg-white transition-shadow',
-        isOpen && 'card-shadow',
+        'rounded-2xl border border-[#E5E7EB] bg-white transition-colors',
+        isOpen && 'card-shadow border-[#101828]/20',
         className,
       )}
     >
@@ -99,9 +82,11 @@ export function Accordion({
         />
       </button>
 
-      <div ref={bodyRef} style={{ display: isOpen ? 'block' : 'none' }}>
-        <div className="border-t border-[#E5E7EB] px-5 py-5">{children}</div>
-      </div>
+      {isOpen && (
+        <div ref={contentRef} className="border-t border-[#E5E7EB] px-5 py-5">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

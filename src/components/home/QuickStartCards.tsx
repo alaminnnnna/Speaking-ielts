@@ -78,7 +78,7 @@ export function QuickStartCards() {
           <div key={c.num} data-reveal>
             <Link
               to={c.to}
-              className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-5 inner-highlight card-shadow transition-all hover:-translate-y-0.5 hover:border-[#101828]/30"
+              className="perf-card group flex h-full flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-5 inner-highlight card-shadow transition-transform hover:-translate-y-0.5"
             >
               <div>
                 <div className="flex items-center justify-between">

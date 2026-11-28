@@ -2,17 +2,18 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { coreVocabTopics, speakingVocabCategories } from '../data';
 import { getAllVocabPairs } from '../lib/selectors';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { buildBreadcrumbListJsonLd, getSiteUrl } from '../lib/seo';
 import { useProgress } from '../store/useProgress';
 import { PageTransition } from '../components/layout/PageTransition';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { Tabs } from '../components/ui/Tabs';
 import { UpgradeRow } from '../components/vocab/UpgradeRow';
+import { SeoHead } from '../components/seo/SeoHead';
 
 type VocabTab = 'core' | 'speaking' | 'weak';
 
 export function VocabularyHubPage() {
-  usePageTitle('Vocabulary Lab');
+  const siteUrl = getSiteUrl();
   const [params, setParams] = useSearchParams();
   const rawTab = params.get('tab');
   const tab: VocabTab = rawTab === 'speaking' || rawTab === 'weak' ? rawTab : 'core';
@@ -24,6 +25,17 @@ export function VocabularyHubPage() {
 
   return (
     <PageTransition>
+      <SeoHead
+        title="Vocabulary Lab"
+        description="Master 400 Band 6 to Band 8 IELTS vocabulary upgrades across 14 core topics and 10 speaking discourse sets with Bengali meanings, flashcards & quizzes."
+        path="/vocabulary"
+        jsonLd={[
+          buildBreadcrumbListJsonLd(siteUrl, [
+            { name: 'Home', path: '/' },
+            { name: 'Vocabulary Lab', path: '/vocabulary' },
+          ]),
+        ]}
+      />
       <Breadcrumbs items={[{ label: 'Vocabulary Lab' }]} />
 
       <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">

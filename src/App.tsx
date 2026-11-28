@@ -21,6 +21,7 @@ import { ProgressPage } from './pages/ProgressPage';
 import { GuidePage } from './pages/GuidePage';
 import { SearchPage } from './pages/SearchPage';
 import { OfflinePage } from './pages/OfflinePage';
+import { AboutPage } from './pages/AboutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function ScrollToTop() {
@@ -58,6 +59,7 @@ function StudioRoutes() {
       <Route path="/progress" element={<ProgressPage />} />
       <Route path="/guide" element={<GuidePage />} />
       <Route path="/search" element={<SearchPage />} />
+      <Route path="/about" element={<AboutPage />} />
       <Route path="/offline" element={<OfflinePage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

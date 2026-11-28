@@ -1,0 +1,32 @@
+{
+  "version": "2.4.0",
+  "entries": [
+    {
+      "version": "2.4.0",
+      "date": "2026-11-24",
+      "title": "Draggable Mobile Neon Bar, About Page, SEO & 90fps Perf Tiers",
+      "notes": [
+        "Replaced the phone tab bar with a 5-tab DeutschFlow-style floating dock featuring a finger-draggable yellow neon lamp and edge-swipe tab switching.",
+        "Added /about with platform walkthrough, FAQ schema, developer profile, and release changelog.",
+        "Added adaptive Full / Balanced / Lite performance tiers, static route HTML & sitemap generation, and schema.org JSON-LD."
+      ]
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-11-22",
+      "title": "Offline PWA Mode, IndexedDB Recordings & Tactile Haptics",
+      "notes": [
+        "Added installable PWA service worker caching all prompts, Band 8 answers, and up to 30 local recordings.",
+        "Upgraded animations to a custom-ease GSAP + Lenis system with haptic feedback preferences."
+      ]
+    },
+    {
+      "version": "2.2.0",
+      "date": "2026-11-18",
+      "title": "Dedicated PC & Phone Practice Workspaces",
+      "notes": [
+        "Split desktop and mobile practice screens around a focused Think -> Speak -> Learn loop with individual question URLs."
+      ]
+    }
+  ]
+}

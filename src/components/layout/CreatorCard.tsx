@@ -6,6 +6,7 @@ import {
   Globe,
   Instagram,
   Linkedin,
+  Package,
   Youtube,
 } from 'lucide-react';
 import { CREATOR } from '../../lib/constants';
@@ -20,6 +21,7 @@ const SOCIAL_LINKS = [
   { label: 'Instagram', href: CREATOR.links.instagram, icon: Instagram },
   { label: 'DEV', href: CREATOR.links.devto, icon: Code2 },
   { label: 'Hashnode', href: CREATOR.links.hashnode, icon: BookOpen },
+  { label: 'npm', href: CREATOR.links.npm, icon: Package },
 ];
 
 export function CreatorCard({
@@ -57,15 +59,26 @@ export function CreatorCard({
           </div>
         </div>
 
-        <a
-          href={CREATOR.links.lexis}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 self-start whitespace-nowrap rounded-full border border-[#E5E7EB] bg-[#FAFAFA] px-4 py-2 text-xs font-bold text-[#101828] transition-colors hover:border-[#101828] hover:bg-[#FFD400]"
-        >
-          <span>More from Alaminnna · Lexis Spelling</span>
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </a>
+        <div className="flex flex-wrap gap-2 self-start">
+          <a
+            href={CREATOR.links.lexis}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E5E7EB] bg-[#FAFAFA] px-4 py-2 text-xs font-bold text-[#101828] transition-colors hover:border-[#101828] hover:bg-[#FFD400]"
+          >
+            <span>Lexis Spelling</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+          <a
+            href={CREATOR.links.deutschflow}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E5E7EB] bg-[#FAFAFA] px-4 py-2 text-xs font-bold text-[#101828] transition-colors hover:border-[#101828] hover:bg-[#FFD400]"
+          >
+            <span>DeutschFlow</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#E5E7EB] pt-4">

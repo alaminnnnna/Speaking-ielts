@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mic, Sparkles } from 'lucide-react';
 import { getCoverageStats, getTopicCompletion } from '../../lib/selectors';
+import { getActivePerfTier } from '../../lib/perf';
 import { part1Topics, part2Categories, part3Topics } from '../../data';
 import { useProgress } from '../../store/useProgress';
 import {
@@ -40,10 +41,11 @@ export function HomeScreenDesktop() {
       drawUnderline(trackLineRef.current, 0.28);
 
       let parallaxTween: gsap.core.Tween | null = null;
-      if (parallaxCardRef.current && !isMotionReduced()) {
+      if (parallaxCardRef.current && !isMotionReduced() && getActivePerfTier() === 'full') {
         parallaxTween = gsap.to(parallaxCardRef.current, {
           y: -10,
           ease: 'none',
+          force3D: true,
           scrollTrigger: {
             trigger: rootRef.current,
             start: 'top top',
@@ -155,7 +157,7 @@ export function HomeScreenDesktop() {
             <Link
               to="/speaking/mock-test"
               data-haptic="tap"
-              className="inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full bg-white px-6 text-sm font-extrabold text-[#101828] inner-highlight card-shadow transition-all hover:-translate-y-0.5 hover:bg-[#FAFAFA]"
+              className="inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full bg-white px-6 text-sm font-extrabold text-[#101828] inner-highlight card-shadow transition-transform hover:-translate-y-0.5 hover:bg-[#FAFAFA]"
             >
               <Sparkles className="h-4 w-4" />
               <span>Run 14-Min Mock Test</span>
@@ -195,7 +197,7 @@ export function HomeScreenDesktop() {
               key={t.num}
               to={t.to}
               data-reveal
-              className="group flex flex-col justify-between rounded-3xl bg-white p-5 inner-highlight card-shadow transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className="perf-card group flex flex-col justify-between rounded-3xl bg-white p-5 inner-highlight card-shadow transition-transform duration-300 hover:-translate-y-1"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="text-2xl font-extrabold tracking-tighter text-[#101828]/20 transition-colors group-hover:text-[#101828]">

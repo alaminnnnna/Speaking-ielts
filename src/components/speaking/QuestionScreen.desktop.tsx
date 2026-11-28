@@ -55,6 +55,8 @@ export function QuestionScreenDesktop({ prompt, navContext }: QuestionScreenVari
   const stepBtnRefs = useRef<Map<PracticeStep, HTMLButtonElement>>(new Map());
   const firstStepMountRef = useRef(true);
 
+  const BASE_STEP_PILL = 100;
+
   useLayoutEffect(() => {
     const list = tablistRef.current;
     const pill = stepPillRef.current;
@@ -65,20 +67,23 @@ export function QuestionScreenDesktop({ prompt, navContext }: QuestionScreenVari
     const bRect = activeBtn.getBoundingClientRect();
     const x = bRect.left - lRect.left;
     const y = bRect.top - lRect.top;
+    const scaleX = bRect.width / BASE_STEP_PILL;
+    const scaleY = bRect.height / BASE_STEP_PILL;
 
     if (firstStepMountRef.current || isMotionReduced()) {
       firstStepMountRef.current = false;
-      gsap.set(pill, { x, y, width: bRect.width, height: bRect.height, opacity: 1 });
+      gsap.set(pill, { x, y, scaleX, scaleY, opacity: 1 });
       return;
     }
 
     gsap.to(pill, {
       x,
       y,
-      width: bRect.width,
-      height: bRect.height,
-      duration: 0.5,
+      scaleX,
+      scaleY,
+      duration: 0.45,
       ease: EASE.royal,
+      force3D: true,
       overwrite: 'auto',
     });
   }, [session.step]);
@@ -237,6 +242,7 @@ export function QuestionScreenDesktop({ prompt, navContext }: QuestionScreenVari
                 <span
                   ref={stepPillRef}
                   aria-hidden="true"
+                  style={{ width: 100, height: 100, transformOrigin: 'top left' }}
                   className="pointer-events-none absolute left-0 top-0 rounded-full bg-[#FFD400]"
                 />
 

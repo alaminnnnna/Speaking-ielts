@@ -2,18 +2,17 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   BookOpen,
-  Compass,
   HelpCircle,
   Home,
+  Info,
   Mic,
   Search,
-  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import { BRAND_NAME } from '../../lib/constants';
 import { getCoverageStats } from '../../lib/selectors';
 import { calculateBandEstimate, cn } from '../../lib/utils';
-import { EASE, gsap, isMotionReduced } from '../../lib/motion';
+import { EASE, getPerfScaledDuration, gsap, isMotionReduced } from '../../lib/motion';
 import { useProgress } from '../../store/useProgress';
 import { useUI } from '../../store/useUI';
 import { OnlinePill } from '../pwa/OnlinePill';
@@ -23,11 +22,13 @@ import { Footer } from './Footer';
 const SIDEBAR_LINKS = [
   { to: '/', label: 'Home', icon: Home, end: true },
   { to: '/speaking', label: 'Speaking', icon: Mic, end: false },
-  { to: '/speaking/mock-test', label: 'Mock Test', icon: Sparkles, end: false },
   { to: '/vocabulary', label: 'Vocabulary', icon: BookOpen, end: false },
   { to: '/progress', label: 'Progress', icon: TrendingUp, end: true },
-  { to: '/guide', label: 'Guide', icon: Compass, end: true },
+  { to: '/about', label: 'About', icon: Info, end: true },
 ];
+
+const ROW_HEIGHT = 44;
+const ROW_GAP = 4;
 
 export function isQuestionPracticeRoute(pathname: string): boolean {
   const parts = pathname.split('/').filter(Boolean);
@@ -48,9 +49,7 @@ export function DesktopShell({ children }: { children: ReactNode }) {
   const vocabLearnedCount = useProgress((s) => s.vocabLearned.length);
   const practisedCount = useProgress((s) => s.practised.length);
 
-  const navRef = useRef<HTMLElement>(null);
   const lampRef = useRef<HTMLSpanElement>(null);
-  const linkRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
   const firstMountRef = useRef(true);
 
   const stats = getCoverageStats();
@@ -63,38 +62,39 @@ export function DesktopShell({ children }: { children: ReactNode }) {
 
   const checkActive = (to: string, end: boolean) => {
     if (to === '/speaking') {
-      return pathname.startsWith('/speaking') && !pathname.startsWith('/speaking/mock-test');
+      return pathname.startsWith('/speaking');
     }
     return end ? pathname === to : pathname.startsWith(to);
   };
 
-  const activeLink = SIDEBAR_LINKS.find((item) => checkActive(item.to, item.end))?.to ?? '/';
+  const activeIdx = Math.max(
+    0,
+    SIDEBAR_LINKS.findIndex((item) => checkActive(item.to, item.end)),
+  );
+  const activeLink = SIDEBAR_LINKS[activeIdx]?.to ?? '/';
 
+  // Animate sliding yellow neon lamp strictly on Y transform (fixed row height)
   useLayoutEffect(() => {
-    const navEl = navRef.current;
     const lamp = lampRef.current;
-    const target = linkRefs.current.get(activeLink);
-    if (!navEl || !lamp || !target) return;
+    if (!lamp) return;
 
-    const navRect = navEl.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    const y = targetRect.top - navRect.top;
+    const y = activeIdx * (ROW_HEIGHT + ROW_GAP);
 
     if (firstMountRef.current || isMotionReduced()) {
       firstMountRef.current = false;
-      gsap.set(lamp, { y, height: targetRect.height, opacity: 1 });
+      gsap.set(lamp, { y, opacity: 1 });
       return;
     }
 
     gsap.to(lamp, {
       y,
-      height: targetRect.height,
       opacity: 1,
-      duration: 0.6,
+      duration: getPerfScaledDuration(0.55),
       ease: EASE.royal,
+      force3D: true,
       overwrite: 'auto',
     });
-  }, [activeLink]);
+  }, [activeIdx]);
 
   const wideWorkspace = isQuestionPracticeRoute(pathname);
 
@@ -129,11 +129,13 @@ export function DesktopShell({ children }: { children: ReactNode }) {
             <Kbd>⌘K</Kbd>
           </button>
 
-          <nav ref={navRef} aria-label="Main navigation" className="relative mt-6 space-y-1">
+          <nav aria-label="Main navigation" className="relative mt-6 space-y-1">
+            {/* Fixed-height sliding neon indicator moved strictly via transform: translate3d(0, y, 0) */}
             <span
               ref={lampRef}
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 rounded-2xl bg-[#FFD400] shadow-[0_6px_18px_rgba(255,212,0,0.32)]"
+              style={{ height: `${ROW_HEIGHT}px` }}
+              className="pointer-events-none absolute inset-x-0 top-0 rounded-2xl bg-[#FFD400]"
             />
 
             {SIDEBAR_LINKS.map((item) => {
@@ -142,21 +144,18 @@ export function DesktopShell({ children }: { children: ReactNode }) {
               return (
                 <NavLink
                   key={item.to}
-                  ref={(el) => {
-                    if (el) linkRefs.current.set(item.to, el);
-                    else linkRefs.current.delete(item.to);
-                  }}
                   to={item.to}
                   data-haptic="navSnap"
-                  data-transition="quick"
+                  data-transition="sibling"
+                  style={{ height: `${ROW_HEIGHT}px` }}
                   className={cn(
-                    'relative z-10 flex min-h-[42px] items-center gap-3 rounded-2xl px-3.5 text-sm font-bold transition-colors',
+                    'relative z-10 flex items-center gap-3 rounded-2xl px-3.5 text-sm font-bold transition-colors',
                     isActive
                       ? 'text-[#101828]'
                       : 'text-[#6B7280] hover:bg-[#FAFAFA] hover:text-[#101828]',
                   )}
                 >
-                  <Icon className="relative z-10 h-4 w-4 shrink-0" />
+                  <Icon className="relative z-10 h-4 w-4 shrink-0" strokeWidth={isActive ? 2.1 : 1.75} />
                   <span className="relative z-10 whitespace-nowrap">{item.label}</span>
                 </NavLink>
               );
@@ -194,7 +193,7 @@ export function DesktopShell({ children }: { children: ReactNode }) {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E5E7EB] bg-white/95 px-6 backdrop-blur-sm">
+        <header className="nav-glass sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E5E7EB] px-6">
           <div className="flex items-center gap-3">
             <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#6B7280]">
               {wideWorkspace ? 'Focused Practice Workspace' : 'IELTS Speaking Studio'}
